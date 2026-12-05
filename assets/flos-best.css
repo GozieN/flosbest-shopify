@@ -618,11 +618,11 @@ body.gradient,
   color: var(--purple);
 }
 
-/* Reasons that sit between the steps and Get the Goods. */
+/* Reasons that sit between the steps and Get the Goods. The section stays clear; only the bars are purple. */
 .flos .why {
   padding: 64px 0 32px;
-  background: var(--purple);
-  color: #fff;
+  background: transparent;
+  color: var(--ink);
   scroll-margin-top: 120px;
 }
 
@@ -647,24 +647,26 @@ body.gradient,
   min-height: 72px;
   padding: 16px 20px;
   border-radius: 20px;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--purple);
+  color: #fffcef;
 }
 
 .flos .why-icon {
   display: inline-flex;
   flex: 0 0 32px;
-  color: var(--purple);
+  color: var(--yellow);
 }
 
 .flos .why-list strong {
   display: block;
   margin-bottom: 6px;
+  color: #fffcef;
   font-size: 18px;
   font-weight: 700;
 }
 
 .flos .why-list li > span:last-child {
+  color: #eee8ff;
   font-size: 16px;
   line-height: 1.45;
 }
