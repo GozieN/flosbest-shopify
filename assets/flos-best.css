@@ -1758,7 +1758,9 @@ textarea.field__input:not(:placeholder-shown) {
     padding: 104px 0 40px;
   }
 
+  /* Three reasons share one row once the page is wide enough to read them side by side. */
   .flos .why-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
