@@ -549,5 +549,46 @@
         }
       }
     }
+  },
+  "flos": {
+    "why": {
+      "accessibility": "Warum diese Pancakes besser für dich sind",
+      "heading": "Bessere Pancakes für dich.",
+      "emphasis": "Warum?",
+      "simple_title": "Einfache Zutaten",
+      "simple_text": "Nichts Komisches, das du nicht aussprechen kannst.",
+      "protein_title": "9g Protein",
+      "protein_text": "In jedem Stapel.",
+      "superfood_title": "Superfood zuerst",
+      "superfood_text": "Probier neue Superfoods, auf eine spielerische Art."
+    },
+    "steps": {
+      "eyebrow": "Der Flo's Best Weg",
+      "heading": "Drei einfache Schritte",
+      "emphasis": "zu deinem besten Teller.",
+      "marquee_lead": "Gute Morgen",
+      "marquee_emphasis": "fangen hier an.",
+      "mix_title": "Verrühren",
+      "mix_text": "Wasser, Eier und unsere magische Mischung. Das ist alles.",
+      "cook_title": "Ruhen lassen und backen",
+      "cook_text": "Den Teig ruhen lassen. Dann goldbraun und buttrig brutzeln.",
+      "stack_title": "Stapeln und genießen",
+      "stack_text": "Hoch stapeln, großzügig übergießen und den Morgen zu deinem machen."
+    },
+    "faq": {
+      "heading": "Gut zu wissen",
+      "instructions_title": "Wie bereite ich sie zu?",
+      "instructions_text": "Eier, Wasser und Butter zur Mischung geben. Den Teig ruhen lassen, dann backen, bis die Pancakes goldbraun sind. Stapeln und genießen.",
+      "color_title": "Warum sind meine Pancakes grün?",
+      "color_text": "Die Farbe hängt vom Geschmack ab. Classic Buttermilk enthält Moringa, ein grünes Blatt, deshalb können diese Pancakes etwas grün werden. Matcha ist von Natur aus auch grün. Moringa ist auch in den anderen Sorten, aber ein stärkerer Geschmack deckt das Grün ab. Blueberry zum Beispiel wird eher blau als grün, obwohl die Mischung ebenfalls Moringa enthält.",
+      "storage_title": "Lagerung",
+      "storage_text": "Haltbar bei Raumtemperatur",
+      "shipping_title": "Wie funktioniert der Versand?",
+      "shipping_text": "Der Versand wird an der Kasse berechnet. Die Details stehen in unserer",
+      "shipping_link": "Versandrichtlinie",
+      "more_label": "Weitere Fragen",
+      "more_text": "Melde dich gern, wenn du noch andere Fragen hast. Du findest uns auf der",
+      "more_link": "Kontaktseite"
+    }
   }
 }

@@ -561,5 +561,46 @@
         }
       }
     }
+  },
+  "flos": {
+    "why": {
+      "accessibility": "Pourquoi ces pancakes sont meilleurs pour toi",
+      "heading": "De meilleurs pancakes pour toi.",
+      "emphasis": "Pourquoi ?",
+      "simple_title": "Ingrédients simples",
+      "simple_text": "Rien d'étrange que tu ne peux pas prononcer.",
+      "protein_title": "9 g de protéines",
+      "protein_text": "Dans chaque pile.",
+      "superfood_title": "Cap sur les superaliments",
+      "superfood_text": "Essaie de nouveaux superaliments, de façon ludique."
+    },
+    "steps": {
+      "eyebrow": "La méthode Flo's Best",
+      "heading": "Trois étapes simples",
+      "emphasis": "vers ta meilleure assiette.",
+      "marquee_lead": "Les bons matins",
+      "marquee_emphasis": "commencent ici.",
+      "mix_title": "Mélange",
+      "mix_text": "De l'eau, des œufs et notre mélange magique. C'est tout.",
+      "cook_title": "Repos et cuisson",
+      "cook_text": "Laisse reposer la pâte. Puis fais-la dorer dans un peu de beurre.",
+      "stack_title": "Empile et savoure",
+      "stack_text": "Empile haut, nappe généreusement, et fais de ce matin le tien."
+    },
+    "faq": {
+      "heading": "Bon à savoir",
+      "instructions_title": "Comment les préparer ?",
+      "instructions_text": "Ajoute des œufs, de l'eau et du beurre au mélange. Laisse reposer la pâte, puis cuis jusqu'à ce que les pancakes soient dorés. Empile et savoure.",
+      "color_title": "Pourquoi mes pancakes sont-ils verts ?",
+      "color_text": "La couleur dépend du parfum. Le buttermilk classique contient du moringa, une feuille verte, donc ces pancakes peuvent tirer un peu sur le vert. Le matcha est naturellement vert aussi. Le moringa est aussi dans les autres parfums, mais un goût plus fort couvre le vert. La myrtille, par exemple, tire plus vers le bleu que le vert, même si ce mélange contient aussi du moringa.",
+      "storage_title": "Conservation",
+      "storage_text": "Stable à température ambiante",
+      "shipping_title": "Comment fonctionne la livraison ?",
+      "shipping_text": "La livraison est calculée au paiement. Les détails sont dans notre",
+      "shipping_link": "politique de livraison",
+      "more_label": "D'autres questions",
+      "more_text": "N'hésite pas à nous écrire pour toute autre question. Tu nous trouves sur la",
+      "more_link": "page contact"
+    }
   }
 }

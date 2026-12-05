@@ -85,21 +85,47 @@
               disabled
             {% endif %}
           >
-            <span>
+            <span class="product-form__submit-label">
               {%- if product.selected_or_first_available_variant == null -%}
                 {{ 'products.product.unavailable' | t }}
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
+                <span class="product-form__cart-icon" aria-hidden="true">
+                  {{- 'icon-cart.svg' | inline_asset_content -}}
+                </span>
                 {{ 'products.product.add_to_cart' | t }}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}
-            <button type="button" class="flos-more-payments" data-more-payments>
-              Buy it now
-            </button>
+            {%- liquid
+              assign pay_priority = 'apple_pay,visa,master,american_express,google_pay,paypal' | split: ','
+              assign pay_shown = 0
+            -%}
+            <div class="flos-buy-now">
+              <button type="button" class="flos-more-payments" data-more-payments>
+                <span class="flos-buy-now__icon" aria-hidden="true">
+                  {{- 'icon-lightning-bolt.svg' | inline_asset_content -}}
+                </span>
+                <span class="flos-more-payments__label">Buy it now</span>
+              </button>
+              <!-- One line under the button. The number of extra methods is not shown. -->
+              <p class="flos-pay-note">
+                <span class="flos-pay-marks" aria-hidden="true">
+                  {%- for type in pay_priority -%}
+                    {%- if shop.enabled_payment_types contains type and pay_shown < 4 -%}
+                      <span class="flos-pay-marks__item">
+                        {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                      </span>
+                      {%- assign pay_shown = pay_shown | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </span>
+                <span>+ more payment options available</span>
+              </p>
+            </div>
             {{ form | payment_button }}
           {%- endif -%}
         </div>
@@ -126,10 +152,10 @@
       window.flosMorePaymentsReady = true;
 
       document.addEventListener('click', function (event) {
-        var trigger = event.target.closest('[data-more-payments]');
-        if (!trigger) return;
-        var root = trigger.closest('.product-form__buttons');
-        var link = root && root.querySelector('.shopify-payment-button__more-options');
+        var payments = event.target.closest('[data-more-payments]');
+        if (!payments) return;
+        var paymentRoot = payments.closest('.product-form__buttons');
+        var link = paymentRoot && paymentRoot.querySelector('.shopify-payment-button__more-options');
         if (link) link.click();
       });
     })();

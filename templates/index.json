@@ -5,7 +5,7 @@
       "settings": {
         "heading": "Premium, pantry friendly",
         "heading_emphasis": "pancakes",
-        "subheading": "Moringa (your new favorite vitamin-rich superfood). In every bite.",
+        "subheading": "Moringa (your new favorite superfood). In every bite.",
         "button_label": "Meet the stack",
         "art_label": "Hero pancake stack with blueberries and maple syrup"
       }
@@ -128,12 +128,7 @@
           }
         }
       },
-      "block_order": ["mix", "cook", "stack"],
-      "settings": {
-        "eyebrow": "The Flo's Best way",
-        "heading": "Three easy steps",
-        "heading_emphasis": "to your best plate."
-      }
+      "block_order": ["mix", "cook", "stack"]
     },
     "flos_why": {
       "type": "flos-why",
@@ -163,12 +158,7 @@
           }
         }
       },
-      "block_order": ["simple", "protein", "superfood"],
-      "settings": {
-        "accessibility_label": "Why these pancakes are better for you",
-        "heading": "Better for you pancakes.",
-        "heading_emphasis": "Why?"
-      }
+      "block_order": ["simple", "protein", "superfood"]
     },
     "flos_shop": {
       "type": "flos-shop",

@@ -6,7 +6,7 @@
         "vendor": {
           "type": "text",
           "settings": {
-            "text": "Flo's Best pancakes",
+            "text": "Flo's Best original superfood pancake mix",
             "text_style": "body"
           }
         },
@@ -83,22 +83,7 @@
     },
     "faq": {
       "type": "flos-faq",
-      "name": "Product FAQ",
-      "settings": {
-        "heading": "Good to know",
-        "instructions_title": "How do I make them?",
-        "instructions_text": "Add eggs, water, and butter to the mix. Let the batter rest, then cook until the pancakes are golden. Stack and enjoy.",
-        "color_title": "Why are my pancakes green?",
-        "color_text": "The color depends on the flavor. Classic buttermilk includes moringa, a green leaf, so those pancakes can turn out a little green. Matcha is naturally green too. Moringa is in the other flavors as well, but a stronger flavor covers the green. Blueberry, for example, turns out more blue than green, even though that mix has moringa too.",
-        "storage_title": "Storage requirements",
-        "storage_text": "Shelf-stable (ambient)",
-        "shipping_title": "How does shipping work?",
-        "shipping_text": "Shipping is calculated at checkout. The details are in our",
-        "shipping_link_label": "shipping policy",
-        "more_label": "More questions",
-        "more_text": "Don't hesitate to reach out for any other questions. Find us on the",
-        "more_link_label": "contact page"
-      }
+      "name": "Product FAQ"
     },
     "disclosures": {
       "type": "disclosures",

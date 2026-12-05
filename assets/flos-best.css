@@ -2161,34 +2161,105 @@ textarea.field__input:not(:placeholder-shown) {
   line-height: 1.45;
 }
 
-/* Buy it now, then Shop Pay, then Add to cart. */
+/* Add to cart leads. Buy it now follows. Shop Pay stays in the markup so Buy it now can open more options. */
 .product-form__buttons {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.product-form__buttons .flos-more-payments {
-  order: 1;
-}
-
-.product-form__buttons .shopify-payment-button {
-  order: 2;
+.product-form__buttons > * {
+  grid-column: 1;
 }
 
 .product-form__buttons .product-form__submit {
-  order: 3;
-  margin-top: 10px;
-  margin-bottom: 0;
+  grid-row: 1;
+  margin: 0 0 10px;
+}
+
+.product-form__buttons .flos-buy-now {
+  grid-row: 2;
+}
+
+.product-form__buttons .shopify-payment-button {
+  grid-row: 3;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.product-form__buttons .product-form__submit,
+.product-form__buttons .product-form__submit.button--secondary {
+  min-height: 48px;
+  background: var(--violet, #693cff);
+  color: var(--cream, #fffcef);
+  font-weight: 800;
+}
+
+.product-form__buttons .product-form__submit span {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+}
+
+.product-form__submit-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.product-form__cart-icon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.product-form__cart-icon .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.product-form__buttons .product-form__submit:hover,
+.product-form__buttons .product-form__submit.button--secondary:hover {
+  background: #5426e0;
+  color: var(--cream, #fffcef);
+}
+
+.product-form__buttons .product-form__submit:disabled,
+.product-form__buttons .product-form__submit[disabled] {
+  background: #e6e1f5;
+  color: #8a8478;
+}
+
+/* The Shop Pay pill is hidden. Buy it now still presses the more-options link inside this block. */
+.product-form__buttons shop-pay-wallet-button {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.flos-buy-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
 }
 
 .flos-more-payments {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: 48px;
-  margin: 0 0 10px;
-  padding: 12px 20px;
+  margin: 0;
+  padding: 10px 16px;
   border: 0;
   border-radius: 999px;
   background: var(--purple);
@@ -2200,6 +2271,74 @@ textarea.field__input:not(:placeholder-shown) {
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
+}
+
+.flos-buy-now__icon {
+  display: flex;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.flos-buy-now__icon .icon,
+.flos-buy-now__icon .icon path {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.flos-more-payments__label {
+  flex: 0 0 auto;
+}
+
+/* One line under the button: a few marks, then the rest as "+ more". */
+.flos-pay-note {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  color: #8a8478;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.flos-pay-marks {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.flos-pay-marks__item {
+  display: flex;
+  margin-left: -8px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fffcef;
+}
+
+.flos-pay-marks__item:first-child {
+  margin-left: 0;
+}
+
+.flos-pay-marks__item .icon {
+  display: block;
+  width: 26px;
+  height: 17px;
+}
+
+.flos-pay-marks__more {
+  color: #5c564c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .flos-more-payments:hover {

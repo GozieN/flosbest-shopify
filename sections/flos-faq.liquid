@@ -1,23 +1,78 @@
-<section class="faq" id="faq" aria-label="{{ section.settings.heading | escape }}">
+{%- liquid
+  # FAQ copy lives in the language files. A missing key falls back to the theme setting.
+  assign faq_heading = 'flos.faq.heading' | t
+  assign faq_instructions_title = 'flos.faq.instructions_title' | t
+  assign faq_instructions_text = 'flos.faq.instructions_text' | t
+  assign faq_color_title = 'flos.faq.color_title' | t
+  assign faq_color_text = 'flos.faq.color_text' | t
+  assign faq_storage_title = 'flos.faq.storage_title' | t
+  assign faq_storage_text = 'flos.faq.storage_text' | t
+  assign faq_shipping_title = 'flos.faq.shipping_title' | t
+  assign faq_shipping_text = 'flos.faq.shipping_text' | t
+  assign faq_shipping_link = 'flos.faq.shipping_link' | t
+  assign faq_more_label = 'flos.faq.more_label' | t
+  assign faq_more_text = 'flos.faq.more_text' | t
+  assign faq_more_link = 'flos.faq.more_link' | t
+  if faq_heading == 'flos.faq.heading'
+    assign faq_heading = section.settings.heading
+  endif
+  if faq_instructions_title == 'flos.faq.instructions_title'
+    assign faq_instructions_title = section.settings.instructions_title
+  endif
+  if faq_instructions_text == 'flos.faq.instructions_text'
+    assign faq_instructions_text = section.settings.instructions_text
+  endif
+  if faq_color_title == 'flos.faq.color_title'
+    assign faq_color_title = section.settings.color_title
+  endif
+  if faq_color_text == 'flos.faq.color_text'
+    assign faq_color_text = section.settings.color_text
+  endif
+  if faq_storage_title == 'flos.faq.storage_title'
+    assign faq_storage_title = section.settings.storage_title
+  endif
+  if faq_storage_text == 'flos.faq.storage_text'
+    assign faq_storage_text = section.settings.storage_text
+  endif
+  if faq_shipping_title == 'flos.faq.shipping_title'
+    assign faq_shipping_title = section.settings.shipping_title
+  endif
+  if faq_shipping_text == 'flos.faq.shipping_text'
+    assign faq_shipping_text = section.settings.shipping_text
+  endif
+  if faq_shipping_link == 'flos.faq.shipping_link'
+    assign faq_shipping_link = section.settings.shipping_link_label
+  endif
+  if faq_more_label == 'flos.faq.more_label'
+    assign faq_more_label = section.settings.more_label
+  endif
+  if faq_more_text == 'flos.faq.more_text'
+    assign faq_more_text = section.settings.more_text
+  endif
+  if faq_more_link == 'flos.faq.more_link'
+    assign faq_more_link = section.settings.more_link_label
+  endif
+-%}
+<section class="faq" id="faq" aria-label="{{ faq_heading | escape }}">
   <div class="wrap">
-    <h2>{{ section.settings.heading | escape }}</h2>
+    <h2>{{ faq_heading | escape }}</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>{{ section.settings.instructions_title | escape }}</summary>
+        <summary>{{ faq_instructions_title | escape }}</summary>
         <div class="faq-answer">
-          <p>{{ section.settings.instructions_text | escape }}</p>
+          <p>{{ faq_instructions_text | escape }}</p>
         </div>
       </details>
-      {%- if section.settings.color_title != blank and section.settings.color_text != blank -%}
+      {%- if faq_color_title != blank and faq_color_text != blank -%}
         <details class="faq-item">
-          <summary>{{ section.settings.color_title | escape }}</summary>
+          <summary>{{ faq_color_title | escape }}</summary>
           <div class="faq-answer">
-            <p>{{ section.settings.color_text | escape }}</p>
+            <p>{{ faq_color_text | escape }}</p>
           </div>
         </details>
       {%- endif -%}
       {%- liquid
-        assign storage_answer = section.settings.storage_text
+        assign storage_answer = faq_storage_text
         if product != blank
           for option in product.options_with_values
             assign option_key = option.name | downcase
@@ -28,34 +83,34 @@
           endfor
         endif
       -%}
-      {%- if section.settings.storage_title != blank and storage_answer != blank -%}
+      {%- if faq_storage_title != blank and storage_answer != blank -%}
         <details class="faq-item">
-          <summary>{{ section.settings.storage_title | escape }}</summary>
+          <summary>{{ faq_storage_title | escape }}</summary>
           <div class="faq-answer">
             <p>{{ storage_answer | escape }}</p>
           </div>
         </details>
       {%- endif -%}
       <details class="faq-item">
-        <summary>{{ section.settings.shipping_title | escape }}</summary>
+        <summary>{{ faq_shipping_title | escape }}</summary>
         <div class="faq-answer">
           <p>
-            {{ section.settings.shipping_text | escape }}
+            {{ faq_shipping_text | escape }}
             {%- if shop.shipping_policy != blank -%}
-              <a href="{{ shop.shipping_policy.url }}">{{ section.settings.shipping_link_label | escape }}</a>.
+              <a href="{{ shop.shipping_policy.url }}">{{ faq_shipping_link | escape }}</a>.
             {%- else -%}
-              {{ section.settings.shipping_link_label | escape }}.
+              {{ faq_shipping_link | escape }}.
             {%- endif -%}
           </p>
         </div>
       </details>
-      {%- if section.settings.more_label != blank -%}
+      {%- if faq_more_label != blank -%}
         <details class="faq-item">
-          <summary>{{ section.settings.more_label | escape }}</summary>
+          <summary>{{ faq_more_label | escape }}</summary>
           <div class="faq-answer">
             <p>
-              {{ section.settings.more_text | escape }}
-              <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{{ section.settings.more_link_label | escape }}</a>.
+              {{ faq_more_text | escape }}
+              <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{{ faq_more_link | escape }}</a>.
             </p>
           </div>
         </details>

@@ -532,5 +532,46 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "flos": {
+    "why": {
+      "accessibility": "Why these pancakes are better for you",
+      "heading": "Better for you pancakes.",
+      "emphasis": "Why?",
+      "simple_title": "Simple ingredients",
+      "simple_text": "No strange things you cannot pronounce.",
+      "protein_title": "9g protein",
+      "protein_text": "In every stack.",
+      "superfood_title": "Superfood forward",
+      "superfood_text": "Join the ride of trying new superfoods, in a fun way."
+    },
+    "steps": {
+      "eyebrow": "The Flo's Best way",
+      "heading": "Three easy steps",
+      "emphasis": "to your best plate.",
+      "marquee_lead": "Good mornings",
+      "marquee_emphasis": "start here.",
+      "mix_title": "Mix it up",
+      "mix_text": "Water, eggs, and our magic mix. That's the whole list.",
+      "cook_title": "Rest & cook",
+      "cook_text": "Let the batter chill. Then give it a golden, buttery sizzle.",
+      "stack_title": "Stack & enjoy",
+      "stack_text": "Top high, pour generously, and make the morning yours."
+    },
+    "faq": {
+      "heading": "Good to know",
+      "instructions_title": "How do I make them?",
+      "instructions_text": "Add eggs, water, and butter to the mix. Let the batter rest, then cook until the pancakes are golden. Stack and enjoy.",
+      "color_title": "Why are my pancakes green?",
+      "color_text": "The color depends on the flavor. Classic buttermilk includes moringa, a green leaf, so those pancakes can turn out a little green. Matcha is naturally green too. Moringa is in the other flavors as well, but a stronger flavor covers the green. Blueberry, for example, turns out more blue than green, even though that mix has moringa too.",
+      "storage_title": "Storage requirements",
+      "storage_text": "Shelf-stable (ambient)",
+      "shipping_title": "How does shipping work?",
+      "shipping_text": "Shipping is calculated at checkout. The details are in our",
+      "shipping_link": "shipping policy",
+      "more_label": "More questions",
+      "more_text": "Don't hesitate to reach out for any other questions. Find us on the",
+      "more_link": "contact page"
+    }
   }
 }

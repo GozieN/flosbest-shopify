@@ -1,19 +1,47 @@
-<section class="why" id="why" aria-label="{{ section.settings.accessibility_label | escape }}">
+{%- liquid
+  # Headings live in the language files so Deutsch and French can replace the English.
+  assign why_label = 'flos.why.accessibility' | t
+  assign why_heading = 'flos.why.heading' | t
+  assign why_emphasis = 'flos.why.emphasis' | t
+  if why_label == 'flos.why.accessibility'
+    assign why_label = section.settings.accessibility_label
+  endif
+  if why_heading == 'flos.why.heading'
+    assign why_heading = section.settings.heading
+  endif
+  if why_emphasis == 'flos.why.emphasis'
+    assign why_emphasis = section.settings.heading_emphasis
+  endif
+-%}
+<section class="why" id="why" aria-label="{{ why_label | escape }}">
   <div class="wrap">
     <h2>
-      {{ section.settings.heading | escape }}
-      {%- if section.settings.heading_emphasis != blank -%}
+      {{ why_heading | escape }}
+      {%- if why_emphasis != blank -%}
         <br>
-        <em>{{ section.settings.heading_emphasis | escape }}</em>
+        <em>{{ why_emphasis | escape }}</em>
       {%- endif -%}
     </h2>
     <ul class="why-list">
       {%- for block in section.blocks -%}
         <li {{ block.shopify_attributes }}>
+          {%- liquid
+            # Block ids are the translation keys, so each reason can have its own language.
+            assign title_key = 'flos.why.' | append: block.id | append: '_title'
+            assign text_key = 'flos.why.' | append: block.id | append: '_text'
+            assign reason_title = title_key | t
+            assign reason_text = text_key | t
+            if reason_title == title_key
+              assign reason_title = block.settings.title
+            endif
+            if reason_text == text_key
+              assign reason_text = block.settings.text
+            endif
+          -%}
           <span class="why-icon" aria-hidden="true">{% render 'flos-icon', name: block.settings.icon, size: 32 %}</span>
           <span>
-            <strong>{{ block.settings.title | escape }}</strong>
-            {{ block.settings.text | escape }}
+            <strong>{{ reason_title | escape }}</strong>
+            {{ reason_text | escape }}
           </span>
         </li>
       {%- endfor -%}
