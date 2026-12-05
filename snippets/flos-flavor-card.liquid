@@ -61,7 +61,20 @@
       <small>{{ card_subtitle | escape }}</small>
     {%- endif -%}
     {%- if show_price and flavor_product.id != blank -%}
-      <span class="flavor-price">{{ flavor_product.price | money }}</span>
+      {%- liquid
+        # Match the product page: include CHF when the shop shows currency codes.
+        assign flavor_price = flavor_product.price | money
+        if settings.currency_code_enabled
+          assign flavor_price = flavor_product.price | money_with_currency
+        endif
+      -%}
+      <span class="flavor-price">
+        {%- if flavor_product.price_varies -%}
+          {{ 'products.product.price.from_price_html' | t: price: flavor_price }}
+        {%- else -%}
+          {{ flavor_price }}
+        {%- endif -%}
+      </span>
     {%- endif -%}
   </div>
 {%- if flavor_product.id != blank -%}

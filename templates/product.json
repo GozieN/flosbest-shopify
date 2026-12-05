@@ -81,6 +81,14 @@
         "padding_bottom": 12
       }
     },
+    "flos_quote": {
+      "type": "flos-testimonial",
+      "settings": {
+        "accessibility_label": "Customer testimonial",
+        "quote": "“I can even eat mine without toppings, they're really good!”",
+        "citation": "— Philly, a satiated morning person"
+      }
+    },
     "faq": {
       "type": "flos-faq",
       "name": "Product FAQ"
@@ -113,6 +121,7 @@
   },
   "order": [
     "main",
+    "flos_quote",
     "faq",
     "disclosures",
     "related-products"

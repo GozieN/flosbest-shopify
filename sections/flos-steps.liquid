@@ -5,6 +5,7 @@
   assign steps_emphasis = 'flos.steps.emphasis' | t
   assign marquee_lead = 'flos.steps.marquee_lead' | t
   assign marquee_emphasis = 'flos.steps.marquee_emphasis' | t
+  assign steps_time = 'flos.steps.time' | t
   if steps_eyebrow == 'flos.steps.eyebrow'
     assign steps_eyebrow = section.settings.eyebrow | escape
   endif
@@ -20,8 +21,24 @@
   if marquee_emphasis == 'flos.steps.marquee_emphasis'
     assign marquee_emphasis = section.settings.marquee_emphasis | escape
   endif
+  # A missing key comes back as the key, or as "Translation missing: …key".
+  if steps_time == 'flos.steps.time' or steps_time contains 'flos.steps.time'
+    assign steps_time = section.settings.time_badge | escape
+  endif
 -%}
 <section class="steps" id="story">
+  {%- comment -%}
+    The whisk sits on the seam above this section, between the flavors and The Flo's Best way.
+  {%- endcomment -%}
+  {% render 'flos-image',
+    image: section.settings.whisk,
+    asset: 'flos-whisk.webp',
+    alt: '',
+    class: 'step-whisk',
+    width: 800,
+    intrinsic_width: 800,
+    height: 697
+  %}
   <div class="wrap steps-inner">
     <div>
       {%- if steps_eyebrow != blank -%}
@@ -34,6 +51,17 @@
           <em>{{ steps_emphasis }}</em>
         {%- endif -%}
       </h2>
+      {%- if steps_time != blank -%}
+        {%- comment -%}
+          Many-sided star seal. The sentence sits in the calm center, clear of the points.
+        {%- endcomment -%}
+        <p class="step-badge">
+          <svg class="step-badge__star" viewBox="0 0 200 200" aria-hidden="true">
+            <polygon points="100.00,3.00 119.67,26.59 148.50,16.00 153.74,46.26 184.00,51.50 173.41,80.33 197.00,100.00 173.41,119.67 184.00,148.50 153.74,153.74 148.50,184.00 119.67,173.41 100.00,197.00 80.33,173.41 51.50,184.00 46.26,153.74 16.00,148.50 26.59,119.67 3.00,100.00 26.59,80.33 16.00,51.50 46.26,46.26 51.50,16.00 80.33,26.59"/>
+          </svg>
+          <span>{{ steps_time }}</span>
+        </p>
+      {%- endif -%}
     </div>
     <div class="step-list">
       {%- for block in section.blocks -%}
@@ -60,15 +88,6 @@
         </div>
       {%- endfor -%}
     </div>
-    {% render 'flos-image',
-      image: section.settings.whisk,
-      asset: 'flos-whisk.webp',
-      alt: '',
-      class: 'step-whisk',
-      width: 800,
-      intrinsic_width: 800,
-      height: 697
-    %}
   </div>
   {%- if marquee_lead != blank or marquee_emphasis != blank -%}
     {%- comment -%}
@@ -118,6 +137,13 @@
       "id": "heading_emphasis",
       "label": "Heading emphasis",
       "default": "to your best plate."
+    },
+    {
+      "type": "text",
+      "id": "time_badge",
+      "label": "Time badge",
+      "info": "Star badge under the heading. Language files replace this when a translation exists.",
+      "default": "Your Best bite in under 10 minutes!"
     },
     {
       "type": "image_picker",

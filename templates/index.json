@@ -68,6 +68,7 @@
         "cinnamon": {
           "type": "flavor",
           "settings": {
+            "product": "cinnamon-chia-pancakes",
             "title": "Cinnamon Chia Sensation",
             "subtitle": "Warm + cozy",
             "color": "#f6c2ca",
@@ -87,6 +88,7 @@
         "matcha": {
           "type": "flavor",
           "settings": {
+            "product": "matcha-pancakes",
             "title": "Matcha Mornings",
             "subtitle": "Earthy + fresh",
             "color": "#c8e397",
@@ -96,9 +98,10 @@
         "blueberry": {
           "type": "flavor",
           "settings": {
+            "product": "blueberry-acai-pancakes",
             "title": "Blueberry Acai Bliss",
             "subtitle": "Fruity + Sweet",
-            "color": "#cbb8f8",
+            "color": "#AFDEFE",
             "asset": "flos-blueberry.webp"
           }
         }
@@ -240,7 +243,7 @@
       "settings": {
         "accessibility_label": "Customer testimonial",
         "quote": "“They are so soft and tasty, I’ve never had pancake flavors like this! It makes a perfect gift!”",
-        "citation": "— A happy breakfast person"
+        "citation": "— Gia, A happy breakfast person"
       }
     }
   },

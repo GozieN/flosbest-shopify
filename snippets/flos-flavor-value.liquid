@@ -26,7 +26,7 @@
     assign flavor_name = flavor_product.title | downcase
   endif
 
-  if flavor_name contains 'buttermilk' or flavor_handle == 'buttermilk-bites-original-superfood-pancake-mix'
+  if flavor_name contains 'buttermilk' or flavor_handle == 'buttermilk-chia-pancakes'
     assign flavor_handle = 'buttermilk-bites'
   elsif flavor_name contains 'cinnamon'
     assign flavor_handle = 'cinnamon-chia-sensation'
@@ -94,7 +94,7 @@
       endif
     when 'blueberry-acai-bliss'
       if flavor_color == blank
-        assign flavor_color = '#cbb8f8'
+        assign flavor_color = '#AFDEFE'
       endif
       if flavor_subtitle == blank
         assign flavor_subtitle = 'Fruity + Sweet'

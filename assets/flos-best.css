@@ -621,7 +621,8 @@ body.gradient,
 /* Reasons that sit between the steps and Get the Goods. */
 .flos .why {
   padding: 64px 0 32px;
-  background: var(--cream);
+  background: var(--purple);
+  color: #fff;
   scroll-margin-top: 120px;
 }
 
@@ -633,7 +634,7 @@ body.gradient,
 .flos .why-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -642,7 +643,12 @@ body.gradient,
 .flos .why-list li {
   display: flex;
   gap: 16px;
-  align-items: flex-start;
+  align-items: center;
+  min-height: 72px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--ink);
 }
 
 .flos .why-icon {
@@ -666,7 +672,7 @@ body.gradient,
 .flos .steps {
   position: relative;
   z-index: 2;
-  padding-top: 80px;
+  padding-top: 112px;
   padding-bottom: 0;
   overflow: visible;
   background: var(--purple);
@@ -676,6 +682,37 @@ body.gradient,
 
 .flos .steps-inner > div:first-child {
   margin-bottom: 48px;
+}
+
+/* Twelve-point seal under the steps heading. Text stays inside the inner circle. */
+.flos .step-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(220px, 70vw);
+  aspect-ratio: 1;
+  margin: 8px 0 0;
+  color: var(--ink);
+}
+
+.flos .step-badge__star {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--yellow);
+  filter: drop-shadow(0 8px 12px rgba(32, 16, 79, 0.28));
+}
+
+.flos .step-badge span {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
 }
 
 .flos .step-list {
@@ -712,12 +749,18 @@ body.gradient,
   color: #daceff;
 }
 
+/* Straddles the flavor cards and this purple block, clear of both headings. */
 .flos .step-whisk {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
   display: block;
-  width: min(160px, 42vw);
+  width: min(168px, 46vw);
   height: auto;
-  margin: 24px auto 0;
-  transform: rotate(-12deg);
+  margin: 0;
+  pointer-events: none;
+  transform: translate(-50%, -40%) rotate(-12deg);
 }
 
 /* Morning line sits under the three steps. */
@@ -818,6 +861,11 @@ body.gradient,
 .flos .testimonial {
   padding: 48px 16px;
   background: var(--cream);
+}
+
+/* Product page: this quote is the block above Good to know, so the space under the bubble stays short. */
+.shopify-section.flos-testimonial:has(+ .shopify-section.flos-faq) .testimonial {
+  padding-bottom: 24px;
 }
 
 .flos .testimonial-bubble {
@@ -1658,7 +1706,7 @@ textarea.field__input:not(:placeholder-shown) {
   }
 
   .flos .steps {
-    padding: 112px 0 0;
+    padding: 168px 0 0;
   }
 
   .flos .steps-inner {
@@ -1672,6 +1720,15 @@ textarea.field__input:not(:placeholder-shown) {
     margin-bottom: 0;
   }
 
+  .flos .step-badge {
+    width: 240px;
+    margin-top: 12px;
+  }
+
+  .flos .step-badge span {
+    font-size: 18px;
+  }
+
   .flos .step h3 {
     font-size: 24px;
   }
@@ -1681,17 +1738,12 @@ textarea.field__input:not(:placeholder-shown) {
   }
 
   .flos .step-whisk {
-    position: absolute;
-    top: calc(100% + 48px);
-    left: 50%;
-    width: 360px;
-    margin: 0;
-    transform: translate(-50%, -50%) rotate(-12deg);
+    width: 250px;
+    transform: translate(-50%, -36%) rotate(-12deg);
   }
 
-  /* Room for the whisk to sit in the purple, above the rotating strip. */
   .flos .morning-marquee {
-    margin-top: 220px;
+    margin-top: 64px;
   }
 
   .flos .morning-marquee__phrase {
@@ -1705,8 +1757,7 @@ textarea.field__input:not(:placeholder-shown) {
   }
 
   .flos .why-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 16px;
   }
 
   .flos .why-list strong {
@@ -1734,6 +1785,10 @@ textarea.field__input:not(:placeholder-shown) {
 
   .flos .testimonial {
     padding: 104px 24px;
+  }
+
+  .shopify-section.flos-testimonial:has(+ .shopify-section.flos-faq) .testimonial {
+    padding-bottom: 32px;
   }
 
   .flos .testimonial-bubble {
@@ -2532,6 +2587,11 @@ textarea.field__input:not(:placeholder-shown) {
   background: var(--cream);
 }
 
+/* The product quote sits in the section above this heading, so the gap stays short. */
+.shopify-section.flos-testimonial + .shopify-section.flos-faq .faq {
+  padding-top: 8px;
+}
+
 .flos .faq h2 {
   margin-bottom: 8px;
 }
@@ -2591,6 +2651,10 @@ textarea.field__input:not(:placeholder-shown) {
 @media (min-width: 771px) {
   .flos .faq {
     padding: 72px 0 40px;
+  }
+
+  .shopify-section.flos-testimonial + .shopify-section.flos-faq .faq {
+    padding-top: 16px;
   }
 }
 
