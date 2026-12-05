@@ -146,6 +146,71 @@
                       {{ form | payment_terms }}
                     {%- endform -%}
                   </div>
+                {%- when 'mix_facts' -%}
+                  {% comment %}
+                    Theme-editor text is the default under the price.
+                    A filled product metafield replaces that line for one product only:
+                    custom.mix_weight, custom.pancake_count, custom.superfoods,
+                    custom.protein, custom.ingredients.
+                  {% endcomment %}
+                  {%- liquid
+                    assign mix_weight = block.settings.mix_weight | strip
+                    assign mix_pancakes = block.settings.pancake_count | strip
+                    assign mix_superfoods = block.settings.superfoods | strip
+                    assign mix_protein = block.settings.protein | strip
+                    assign mix_ingredients = block.settings.ingredients | strip
+                    if product.metafields.custom.mix_weight.value != blank
+                      assign mix_weight = product.metafields.custom.mix_weight.value | strip
+                    endif
+                    if product.metafields.custom.pancake_count.value != blank
+                      assign mix_pancakes = product.metafields.custom.pancake_count.value | strip
+                    endif
+                    if product.metafields.custom.superfoods.value != blank
+                      assign mix_superfoods = product.metafields.custom.superfoods.value | strip
+                    endif
+                    if product.metafields.custom.protein.value != blank
+                      assign mix_protein = product.metafields.custom.protein.value | strip
+                    endif
+                    if product.metafields.custom.ingredients.value != blank
+                      assign mix_ingredients = product.metafields.custom.ingredients.value | strip
+                    endif
+                  -%}
+                  <div class="product__mix" {{ block.shopify_attributes }}>
+                    {%- if mix_weight != blank or mix_pancakes != blank -%}
+                      <p class="product__mix-facts">
+                        {%- if mix_weight != blank -%}
+                          <span>{{ mix_weight | escape }}</span>
+                        {%- endif -%}
+                        {%- if mix_pancakes != blank -%}
+                          <span>{{ mix_pancakes | escape }}</span>
+                        {%- endif -%}
+                      </p>
+                    {%- endif -%}
+                    {%- if mix_superfoods != blank or mix_protein != blank -%}
+                      <div class="product__mix-superfoods">
+                        {%- if mix_superfoods != blank and block.settings.superfoods_label != blank -%}
+                          <span class="product__mix-superfoods-label">{{ block.settings.superfoods_label | escape }}</span>
+                        {%- endif -%}
+                        <ul class="product__mix-tags">
+                          {%- if mix_superfoods != blank -%}
+                            {%- assign superfood_tags = mix_superfoods | split: ',' -%}
+                            {%- for superfood_tag in superfood_tags -%}
+                              {%- assign superfood_label = superfood_tag | strip -%}
+                              {%- if superfood_label != blank -%}
+                                <li class="product__mix-tag">{{ superfood_label | escape }}</li>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- endif -%}
+                          {%- if mix_protein != blank -%}
+                            <li class="product__mix-tag product__mix-tag--protein">{{ mix_protein | escape }}</li>
+                          {%- endif -%}
+                        </ul>
+                      </div>
+                    {%- endif -%}
+                    {%- if mix_ingredients != blank -%}
+                      <p class="product__mix-ingredients">{{ mix_ingredients | escape | newline_to_br }}</p>
+                    {%- endif -%}
+                  </div>
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -805,6 +870,54 @@
       "type": "price",
       "name": "t:sections.main-product.blocks.price.name",
       "limit": 1
+    },
+    {
+      "type": "mix_facts",
+      "name": "Mix facts",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Default text under the price, outside the description. Superfoods are comma-separated tags. Edit it here for every product on this template. On one product, fill Mix weight, Pancake count, Superfoods, Protein, or Ingredients to replace that line."
+        },
+        {
+          "type": "text",
+          "id": "mix_weight",
+          "label": "Weight",
+          "default": "320g mix"
+        },
+        {
+          "type": "text",
+          "id": "pancake_count",
+          "label": "Pancakes",
+          "default": "Makes 12 pancakes"
+        },
+        {
+          "type": "text",
+          "id": "superfoods_label",
+          "label": "Superfoods label",
+          "default": "Superfoods included:"
+        },
+        {
+          "type": "text",
+          "id": "superfoods",
+          "label": "Superfoods",
+          "info": "Separate each tag with a comma.",
+          "default": "moringa, chia seeds"
+        },
+        {
+          "type": "text",
+          "id": "protein",
+          "label": "Protein",
+          "info": "Shown as a tag beside the superfoods.",
+          "default": "9g protein"
+        },
+        {
+          "type": "textarea",
+          "id": "ingredients",
+          "label": "Ingredients"
+        }
+      ]
     },
     {
       "type": "sku",

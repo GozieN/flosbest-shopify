@@ -15,7 +15,14 @@
     aria-controls="{{ localPosition }}List"
     aria-describedby="{{ localPosition }}Label"
   >
-    <span>{{ localization.language.endonym_name | capitalize }}</span>
+    <span>
+      {%- if compact -%}
+        <span class="visually-hidden">{{ localization.language.endonym_name | capitalize }}</span>
+        <span aria-hidden="true">{{ localization.language.iso_code | upcase }}</span>
+      {%- else -%}
+        {{ localization.language.endonym_name | capitalize }}
+      {%- endif -%}
+    </span>
     {{ 'icon-caret.svg' | inline_asset_content }}
   </button>
   <div class="disclosure__list-wrapper language-selector" hidden>

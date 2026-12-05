@@ -24,6 +24,11 @@
       {%- liquid
         assign swatch_count = option.values | map: 'swatch' | compact | size
         assign picker_type = block.settings.picker_type
+        assign option_key = option.name | downcase
+        assign storage_option = false
+        if option_key contains 'storage'
+          assign storage_option = true
+        endif
 
         if swatch_count > 0 and block.settings.swatch_shape != 'none'
           if block.settings.picker_type == 'dropdown'
@@ -34,7 +39,7 @@
         endif
       -%}
       {%- if picker_type == 'swatch' -%}
-        <fieldset class="js product-form__input product-form__input--swatch">
+        <fieldset class="js product-form__input product-form__input--swatch{% if storage_option %} product-form__input--storage{% endif %}">
           <legend class="form__label">
             {{ option.name | escape }}:
             <span data-selected-value>
@@ -48,16 +53,19 @@
           %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
-          <legend class="form__label">{{ option.name | escape }}</legend>
-          {% render 'product-variant-options',
-            option: option,
-            block: block,
-            picker_type: picker_type
-          %}
+        <fieldset class="js product-form__input product-form__input--pill{% if storage_option %} product-form__input--storage{% endif %}">
+          <legend class="visually-hidden">{{ option.name | escape }}</legend>
+          <div class="product-form__option-line">
+            <span class="form__label">{{ option.name | escape }}</span>
+            {% render 'product-variant-options',
+              option: option,
+              block: block,
+              picker_type: picker_type
+            %}
+          </div>
         </fieldset>
       {%- else -%}
-        <div class="product-form__input product-form__input--dropdown">
+        <div class="product-form__input product-form__input--dropdown{% if storage_option %} product-form__input--storage{% endif %}">
           <label class="form__label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
             {{ option.name | escape }}
           </label>

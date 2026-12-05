@@ -1,0 +1,115 @@
+<section class="why" id="why" aria-label="{{ section.settings.accessibility_label | escape }}">
+  <div class="wrap">
+    <h2>
+      {{ section.settings.heading | escape }}
+      {%- if section.settings.heading_emphasis != blank -%}
+        <br>
+        <em>{{ section.settings.heading_emphasis | escape }}</em>
+      {%- endif -%}
+    </h2>
+    <ul class="why-list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="why-icon" aria-hidden="true">{% render 'flos-icon', name: block.settings.icon, size: 32 %}</span>
+          <span>
+            <strong>{{ block.settings.title | escape }}</strong>
+            {{ block.settings.text | escape }}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why better",
+  "tag": "div",
+  "class": "flos flos-why",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Why these pancakes are better for you"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Better for you pancakes."
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis",
+      "label": "Heading emphasis",
+      "default": "Why?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Simple ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "No strange things you cannot pronounce."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "grains",
+          "options": [
+            { "value": "grains", "label": "Grains" },
+            { "value": "egg", "label": "Egg" },
+            { "value": "lightning", "label": "Lightning" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "heart", "label": "Heart" }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Why better",
+      "blocks": [
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Simple ingredients",
+            "text": "No strange things you cannot pronounce.",
+            "icon": "grains"
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "title": "9g protein",
+            "text": "In every stack.",
+            "icon": "egg"
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "title": "Superfood forward",
+            "text": "Join the ride of trying new superfoods, in a fun way.",
+            "icon": "lightning"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

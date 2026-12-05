@@ -34,6 +34,29 @@
       height: 697
     %}
   </div>
+  {%- if section.settings.marquee_lead != blank or section.settings.marquee_emphasis != blank -%}
+    {%- comment -%}
+      The old hero line rides a loop. Two identical groups make the scroll seamless.
+    {%- endcomment -%}
+    <div class="morning-marquee">
+      <p class="visually-hidden">{{ section.settings.marquee_lead | escape }} {{ section.settings.marquee_emphasis | escape }}</p>
+      <div class="morning-marquee__track" aria-hidden="true">
+        {%- for copy in (1..2) -%}
+          <div class="morning-marquee__group">
+            {%- for item in (1..8) -%}
+              <span class="morning-marquee__phrase">
+                {{- section.settings.marquee_lead | escape -}}
+                <em>{{- section.settings.marquee_emphasis | escape -}}</em>
+                <span class="morning-marquee__star" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              </span>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -64,6 +87,18 @@
       "type": "image_picker",
       "id": "whisk",
       "label": "Whisk"
+    },
+    {
+      "type": "text",
+      "id": "marquee_lead",
+      "label": "Rotating strip lead",
+      "default": "Good mornings"
+    },
+    {
+      "type": "text",
+      "id": "marquee_emphasis",
+      "label": "Rotating strip emphasis",
+      "default": "start here."
     }
   ],
   "blocks": [

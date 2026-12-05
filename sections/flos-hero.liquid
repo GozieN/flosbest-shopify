@@ -2,7 +2,7 @@
   <div class="hero-copy wrap">
     <h1>
       {%- comment -%}
-        Desktop stacks the first word. A real space stays between the words on one line.
+        Each piece is its own line so a longer headline still fits beside the pancake.
       {%- endcomment -%}
       {%- assign heading_parts = section.settings.heading | split: ' ' -%}
       <span class="hero-title-lead">{{ heading_parts | first | escape }}</span>
@@ -11,7 +11,6 @@
         <span class="hero-title-rest">{{ heading_rest | escape }}</span>
       {%- endif -%}
       {%- if section.settings.heading_emphasis != blank -%}
-        <br>
         <em>{{ section.settings.heading_emphasis | escape }}</em>
       {%- endif -%}
     </h1>
@@ -84,19 +83,19 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Good mornings"
+      "default": "Premium, pantry friendly"
     },
     {
       "type": "text",
       "id": "heading_emphasis",
       "label": "Heading emphasis",
-      "default": "start here."
+      "default": "pancakes"
     },
     {
       "type": "textarea",
       "id": "subheading",
       "label": "Subheading",
-      "default": "Pantry-friendly pancakes, like you've never had before."
+      "default": "Moringa (your new favorite vitamin-rich superfood). In every bite."
     },
     {
       "type": "text",

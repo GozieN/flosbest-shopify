@@ -6,8 +6,8 @@
         "vendor": {
           "type": "text",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "text": "Flo's Best pancakes",
+            "text_style": "body"
           }
         },
         "title": {
@@ -15,6 +15,17 @@
         },
         "price": {
           "type": "price"
+        },
+        "mix_facts": {
+          "type": "mix_facts",
+          "settings": {
+            "mix_weight": "320g mix",
+            "pancake_count": "Makes 12 pancakes",
+            "superfoods_label": "Superfoods included:",
+            "superfoods": "moringa, chia seeds",
+            "protein": "9g protein",
+            "ingredients": ""
+          }
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -47,10 +58,11 @@
         "vendor",
         "title",
         "price",
-        "variant_picker",
+        "mix_facts",
         "quantity_selector",
         "buy_buttons",
         "description",
+        "variant_picker",
         "share"
       ],
       "settings": {
@@ -67,6 +79,25 @@
         "enable_video_looping": false,
         "padding_top": 36,
         "padding_bottom": 12
+      }
+    },
+    "faq": {
+      "type": "flos-faq",
+      "name": "Product FAQ",
+      "settings": {
+        "heading": "Good to know",
+        "instructions_title": "How do I make them?",
+        "instructions_text": "Add eggs, water, and butter to the mix. Let the batter rest, then cook until the pancakes are golden. Stack and enjoy.",
+        "color_title": "Why are my pancakes green?",
+        "color_text": "The color depends on the flavor. Classic buttermilk includes moringa, a green leaf, so those pancakes can turn out a little green. Matcha is naturally green too. Moringa is in the other flavors as well, but a stronger flavor covers the green. Blueberry, for example, turns out more blue than green, even though that mix has moringa too.",
+        "storage_title": "Storage requirements",
+        "storage_text": "Shelf-stable (ambient)",
+        "shipping_title": "How does shipping work?",
+        "shipping_text": "Shipping is calculated at checkout. The details are in our",
+        "shipping_link_label": "shipping policy",
+        "more_label": "More questions",
+        "more_text": "Don't hesitate to reach out for any other questions. Find us on the",
+        "more_link_label": "contact page"
       }
     },
     "disclosures": {
@@ -97,6 +128,7 @@
   },
   "order": [
     "main",
+    "faq",
     "disclosures",
     "related-products"
   ]

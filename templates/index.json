@@ -3,9 +3,9 @@
     "flos_hero": {
       "type": "flos-hero",
       "settings": {
-        "heading": "Good mornings",
-        "heading_emphasis": "start here.",
-        "subheading": "Pantry-friendly pancakes, like you've never had before.",
+        "heading": "Premium, pantry friendly",
+        "heading_emphasis": "pancakes",
+        "subheading": "Moringa (your new favorite vitamin-rich superfood). In every bite.",
         "button_label": "Meet the stack",
         "art_label": "Hero pancake stack with blueberries and maple syrup"
       }
@@ -135,6 +135,41 @@
         "heading_emphasis": "to your best plate."
       }
     },
+    "flos_why": {
+      "type": "flos-why",
+      "blocks": {
+        "simple": {
+          "type": "reason",
+          "settings": {
+            "title": "Simple ingredients",
+            "text": "No strange things you cannot pronounce.",
+            "icon": "grains"
+          }
+        },
+        "protein": {
+          "type": "reason",
+          "settings": {
+            "title": "9g protein",
+            "text": "In every stack.",
+            "icon": "egg"
+          }
+        },
+        "superfood": {
+          "type": "reason",
+          "settings": {
+            "title": "Superfood forward",
+            "text": "Join the ride of trying new superfoods, in a fun way.",
+            "icon": "lightning"
+          }
+        }
+      },
+      "block_order": ["simple", "protein", "superfood"],
+      "settings": {
+        "accessibility_label": "Why these pancakes are better for you",
+        "heading": "Better for you pancakes.",
+        "heading_emphasis": "Why?"
+      }
+    },
     "flos_shop": {
       "type": "flos-shop",
       "settings": {
@@ -163,6 +198,7 @@
     "flos_perks",
     "flos_flavors",
     "flos_steps",
+    "flos_why",
     "flos_shop",
     "flos_testimonial"
   ]

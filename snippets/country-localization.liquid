@@ -36,9 +36,26 @@
     aria-describedby="{{ localPosition }}Label"
   >
     <span>
-      {{- localization.country.name }} |
-      {{ localization.country.currency.iso_code }}
-      {{ localization.country.currency.symbol -}}
+      {%- if compact -%}
+        <span class="visually-hidden">{{ localization.country.name }}</span>
+        <span aria-hidden="true">{{ localization.country.currency.iso_code }}</span>
+      {%- else -%}
+        <span class="localization-country">
+          <img
+            class="localization-flag"
+            src="https://cdn.shopify.com/static/images/flags/{{ localization.country.iso_code | downcase }}.svg"
+            alt=""
+            width="18"
+            height="12"
+          >
+          <span>
+            {{- localization.country.name }} | {{ localization.country.currency.iso_code -}}
+            {%- if localization.country.currency.symbol != localization.country.currency.iso_code %}
+              {{ localization.country.currency.symbol -}}
+            {%- endif -%}
+          </span>
+        </span>
+      {%- endif -%}
     </span>
     {{ 'icon-caret.svg' | inline_asset_content }}
   </button>
@@ -113,10 +130,22 @@
                 >
                   {{- 'icon-checkmark.svg' | inline_asset_content -}}
                 </span>
-                <span class="country">{{- country.name }}</span>
+                <span class="country">
+                  <img
+                    class="localization-flag"
+                    src="https://cdn.shopify.com/static/images/flags/{{ country.iso_code | downcase }}.svg"
+                    alt=""
+                    width="18"
+                    height="12"
+                    loading="lazy"
+                  >
+                  {{- country.name -}}
+                </span>
                 <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
-                  {{ country.currency.iso_code }}
-                  {{ country.currency.symbol -}}
+                  {{ country.currency.iso_code -}}
+                  {%- if country.currency.symbol != country.currency.iso_code %}
+                    {{ country.currency.symbol -}}
+                  {%- endif -%}
                 </span>
               </a>
             </li>
@@ -142,10 +171,22 @@
               >
                 {{- 'icon-checkmark.svg' | inline_asset_content -}}
               </span>
-              <span class="country">{{- country.name }}</span>
+              <span class="country">
+                <img
+                  class="localization-flag"
+                  src="https://cdn.shopify.com/static/images/flags/{{ country.iso_code | downcase }}.svg"
+                  alt=""
+                  width="18"
+                  height="12"
+                  loading="lazy"
+                >
+                {{- country.name -}}
+              </span>
               <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
-                {{ country.currency.iso_code }}
-                {{ country.currency.symbol -}}
+                {{ country.currency.iso_code -}}
+                {%- if country.currency.symbol != country.currency.iso_code %}
+                  {{ country.currency.symbol -}}
+                {%- endif -%}
               </span>
             </a>
           </li>

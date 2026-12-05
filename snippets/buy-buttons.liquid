@@ -97,6 +97,9 @@
             {%- render 'loading-spinner' -%}
           </button>
           {%- if show_dynamic_checkout -%}
+            <button type="button" class="flos-more-payments" data-more-payments>
+              Buy it now
+            </button>
             {{ form | payment_button }}
           {%- endif -%}
         </div>
@@ -116,6 +119,21 @@
       </div>
     </div>
   {%- endif -%}
+
+  <script>
+    (function () {
+      if (window.flosMorePaymentsReady) return;
+      window.flosMorePaymentsReady = true;
+
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest('[data-more-payments]');
+        if (!trigger) return;
+        var root = trigger.closest('.product-form__buttons');
+        var link = root && root.querySelector('.shopify-payment-button__more-options');
+        if (link) link.click();
+      });
+    })();
+  </script>
 
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
