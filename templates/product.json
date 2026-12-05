@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -6,15 +15,17 @@
         "vendor": {
           "type": "text",
           "settings": {
-            "text": "Flo's Best original superfood pancake mix",
+            "text": "<em>Flo's Best original superfood pancake mix</em>",
             "text_style": "body"
           }
         },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "mix_facts": {
           "type": "mix_facts",
@@ -27,25 +38,28 @@
             "ingredients": ""
           }
         },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_physical_stores": true
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",
             "swatch_shape": "circle"
           }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "description": {
-          "type": "description"
         },
         "share": {
           "type": "share",
@@ -68,13 +82,13 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "thumbnail_slider",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "cover",
-        "image_zoom": "lightbox",
+        "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
@@ -91,11 +105,30 @@
     },
     "faq": {
       "type": "flos-faq",
-      "name": "Product FAQ"
+      "name": "Product FAQ",
+      "settings": {
+        "heading": "Good to know",
+        "instructions_title": "How do I make them?",
+        "instructions_text": "Add eggs, water, and butter to the mix. Let the batter rest, then cook until the pancakes are golden. Stack and enjoy.",
+        "color_title": "Why are my pancakes green?",
+        "color_text": "The color depends on the flavor. Classic buttermilk includes moringa, a green leaf, so those pancakes can turn out a little green. Matcha is naturally green too. Moringa is in the other flavors as well, but a stronger flavor covers the green. Blueberry, for example, turns out more blue than green, even though that mix has moringa too.",
+        "storage_title": "Storage requirements",
+        "storage_text": "Shelf-stable (ambient)",
+        "shipping_title": "How does shipping work?",
+        "shipping_text": "Shipping is calculated at checkout. The details are in our",
+        "shipping_link_label": "shipping policy",
+        "more_label": "More questions",
+        "more_text": "Don't hesitate to reach out for any other questions. Find us on the",
+        "more_link_label": "contact page"
+      }
     },
     "disclosures": {
       "type": "disclosures",
       "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 0
       }
