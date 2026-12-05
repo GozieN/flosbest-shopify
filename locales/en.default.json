@@ -534,6 +534,37 @@
     }
   },
   "flos": {
+    "mix": {
+      "makes": "Makes",
+      "pancakes": "Pancakes"
+    },
+    "tasters": {
+      "accessibility": "Become an official Best taster",
+      "eyebrow": "You're early",
+      "count": "150",
+      "seal": "seats",
+      "heading": "Become an official",
+      "emphasis": "Best taster.",
+      "text": "The first 150 taste it before the crowd, steer what we bake next, and leave with the papers to prove it.",
+      "button": "Count me in",
+      "email": "Email",
+      "success": "You're official. We'll send your e-badge and secret code when your seat is ready.",
+      "note": "150 seats. One email. No spam.",
+      "blocks": {
+        "direction": {
+          "title": "Shape the direction",
+          "text": "Your notes steer the next box. This is not a survey that disappears."
+        },
+        "flavor": {
+          "title": "Suggest a flavor",
+          "text": "Name the pancake you wish existed. The good ones get a real shot."
+        },
+        "badge": {
+          "title": "E-badge and a secret code",
+          "text": "Your official taster certificate, plus a code that unlocks future discounts."
+        }
+      }
+    },
     "why": {
       "accessibility": "Why these pancakes are better for you",
       "heading": "Better for you pancakes.",

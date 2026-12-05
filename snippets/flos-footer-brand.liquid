@@ -20,15 +20,29 @@
   </div>
   {% render 'flos-newsletter' %}
   <div class="footer-yumm-strip">
-    {% render 'flos-image',
-      image: section.settings.brand_yumm,
-      asset: 'flos-yumm.webp',
-      alt: 'Yumm',
-      class: '',
-      width: 640,
-      intrinsic_width: 640,
-      height: 360
-    %}
+    <p class="visually-hidden">Yumm</p>
+    {%- comment -%}
+      Two identical groups make the loop seamless. The art is the word, so it rolls as text.
+    {%- endcomment -%}
+    <div class="footer-yumm-marquee" aria-hidden="true">
+      <div class="footer-yumm-marquee__track">
+        {%- for copy in (1..2) -%}
+          <div class="footer-yumm-marquee__group">
+            {%- for item in (1..12) -%}
+              {% render 'flos-image',
+                image: section.settings.brand_yumm,
+                asset: 'flos-yumm.webp',
+                alt: '',
+                class: 'footer-yumm-marquee__word',
+                width: 640,
+                intrinsic_width: 640,
+                height: 360
+              %}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
   </div>
   <div class="footer-main">
     <div class="footer-bar">

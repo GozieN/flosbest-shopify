@@ -9,6 +9,15 @@
   --purple: #4520a8;
   --violet: #693cff;
   --cream: #fffcef;
+  /* Arial is on the machine, so it stays the same in every browser. Bold is 700, regular is 400. */
+  --font-body-family: Arial, Helvetica, sans-serif;
+  --font-body-style: normal;
+  --font-body-weight: 400;
+  --font-body-weight-bold: 700;
+  --font-heading-family: Arial, Helvetica, sans-serif;
+  --font-heading-style: normal;
+  --font-heading-weight: 700;
+  --font-accent-family: Georgia, "Times New Roman", serif;
 }
 
 body.gradient,
@@ -61,7 +70,7 @@ body.gradient,
 .footer.flos-footer input,
 .footer.flos-footer label,
 .footer.flos-footer button {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,9 +85,9 @@ body.gradient,
 .footer.flos-footer h2 {
   margin: 0 0 24px;
   color: inherit;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-heading-family);
   font-style: normal;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.9;
   word-break: normal;
@@ -103,16 +112,12 @@ body.gradient,
 
 .shopify-section.flos h1 em,
 .shopify-section.flos h2 em,
-.footer.flos-footer h2 em {
-  font-family: Georgia, "Times New Roman", serif;
+.shopify-section.flos h3 em,
+.footer.flos-footer h2 em,
+.flos .morning-marquee__phrase em {
+  font-family: var(--font-accent-family);
   font-style: italic;
   font-weight: 400;
-}
-
-.shopify-section.flos .package strong {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: normal;
-  font-weight: 700;
 }
 
 .flos p {
@@ -127,7 +132,7 @@ body.gradient,
 .flos .eyebrow {
   margin: 0 0 24px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -149,9 +154,9 @@ body.gradient,
   border-radius: 999px;
   background: var(--purple);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -185,8 +190,8 @@ body.gradient,
   border-radius: 999px;
   background: var(--purple, #4520a8);
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-body-family);
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
@@ -371,7 +376,7 @@ body.gradient,
   background: var(--cream);
   color: var(--ink);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -474,9 +479,9 @@ body.gradient,
 .flos-catalog .flavor-card .flavor-price {
   display: block;
   margin-top: 8px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .flos .flavor-image,
@@ -650,7 +655,7 @@ body.gradient,
   display: block;
   margin-bottom: 6px;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .flos .why-list li > span:last-child {
@@ -715,7 +720,7 @@ body.gradient,
   transform: rotate(-12deg);
 }
 
-/* Old hero line, repeated with a dot, scrolling under The Flo's Best way. */
+/* Morning line sits under the three steps. */
 .flos .morning-marquee {
   margin-top: 36px;
   overflow: hidden;
@@ -743,17 +748,12 @@ body.gradient,
   gap: 0.4em;
   padding: 18px 0.55em;
   font-size: clamp(26px, 6vw, 42px);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1;
   white-space: nowrap;
 }
 
-.flos .morning-marquee__phrase em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-}
 
 .flos .morning-marquee__star {
   display: inline-flex;
@@ -802,45 +802,17 @@ body.gradient,
 
 .flos .box-art {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
   min-height: 0;
   margin-top: 28px;
 }
 
-.flos .package {
-  position: relative;
-  width: min(180px, 46vw);
-  height: auto;
-  min-height: 200px;
-  padding: 20px 14px;
-  background: linear-gradient(135deg, #fff5f1, #f6c2ca);
-  box-shadow: 12px 16px 0 rgba(65, 25, 131, 0.18);
-  color: var(--purple);
-  font-size: 16px;
-  line-height: 1.1;
-  transform: rotate(-8deg);
-}
-
-.flos .package strong {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-}
-
-.flos .stack-art {
-  position: relative;
-  width: min(210px, 62vw);
-  transform: rotate(-4deg);
-}
-
-.flos .stack-art i {
+.flos .shop-pouches {
   display: block;
-  height: 46px;
-  margin-top: -9px;
-  border: 5px solid #8d4522;
-  border-radius: 50%;
-  background: linear-gradient(#e9a954, #a75525);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .flos .testimonial {
@@ -864,7 +836,7 @@ body.gradient,
 .flos .testimonial-bubble p {
   margin: 0;
   font-size: clamp(20px, 6.2vw, 28px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.025em;
   overflow-wrap: break-word;
@@ -894,7 +866,7 @@ body.gradient,
 }
 
 .flos-header {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
 }
 
 .flos-header .header {
@@ -1011,7 +983,7 @@ body.gradient,
   min-height: 44px;
   color: var(--ink);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
@@ -1057,9 +1029,9 @@ body.gradient,
   margin-bottom: 0;
   padding: 0 1.6rem 0 0.2rem;
   color: var(--purple);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-decoration: none;
 }
@@ -1086,7 +1058,7 @@ body.gradient,
 
 .flos-header .menu-drawer__menu-item {
   min-height: 44px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1114,7 +1086,7 @@ body.gradient,
 .footer.flos-footer .flos-footer-newsletter h2 {
   margin: 0 0 16px;
   color: var(--purple);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   font-size: 14px;
   font-style: normal;
   font-weight: 700;
@@ -1130,22 +1102,30 @@ body.gradient,
 }
 
 .flos-footer .footer-yumm-strip {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
   height: 128px;
   overflow: hidden;
   background: var(--lilac);
 }
 
-.flos-footer .footer-yumm-strip img {
+.flos-footer .footer-yumm-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: morning-marquee 72s linear infinite;
+}
+
+.flos-footer .footer-yumm-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.flos-footer .footer-yumm-marquee__word {
   display: block;
-  width: 180px;
-  max-width: calc(100% - 32px);
-  height: auto;
+  flex: 0 0 auto;
+  width: 220px;
+  height: 128px;
   object-fit: contain;
-  /* The artwork is centered in a tall file, so shift it down until the word sits near the stripe bottom. */
-  transform: translateY(22%);
+  object-position: center;
 }
 
 .flos-footer .footer-main {
@@ -1749,31 +1729,7 @@ textarea.field__input:not(:placeholder-shown) {
   }
 
   .flos .box-art {
-    position: relative;
-    display: block;
-    min-height: 350px;
     margin-top: 0;
-  }
-
-  .flos .package {
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    width: 200px;
-    height: 250px;
-    padding: 28px 18px;
-    font-size: 18px;
-  }
-
-  .flos .package strong {
-    font-size: 30px;
-  }
-
-  .flos .stack-art {
-    position: absolute;
-    right: 5%;
-    bottom: 18%;
-    width: 230px;
   }
 
   .flos .testimonial {
@@ -1802,12 +1758,13 @@ textarea.field__input:not(:placeholder-shown) {
     padding: 28px 24px 44px;
   }
 
-  .flos-footer .footer-yumm-strip {
+  .flos-footer .footer-yumm-strip,
+  .flos-footer .footer-yumm-marquee__word {
     height: 176px;
   }
 
-  .flos-footer .footer-yumm-strip img {
-    width: min(280px, 40vw);
+  .flos-footer .footer-yumm-marquee__word {
+    width: 300px;
   }
 
   .flos-footer .footer-main {
@@ -1958,7 +1915,6 @@ textarea.field__input:not(:placeholder-shown) {
   align-items: stretch;
 }
 
-.flos-product-media,
 .flos-product-media .product__media,
 .flos-product-media .media {
   background: var(--flavor-color, #fffcef);
@@ -1971,8 +1927,15 @@ textarea.field__input:not(:placeholder-shown) {
   width: 70%;
   max-width: 70%;
   margin-inline: auto;
-  border-radius: 24px;
-  padding: 12px;
+  padding: 0;
+  background: transparent;
+}
+
+/* Stacked product pages put the brand line directly under the photo. Keep a clear gap. */
+@media screen and (max-width: 989px) {
+  .product__media-wrapper.flos-product-media {
+    margin-bottom: 40px;
+  }
 }
 
 /* Large gallery was 65% of the row. 70% of that keeps the photo about 30% smaller and gives the buy box the rest. */
@@ -2192,7 +2155,7 @@ textarea.field__input:not(:placeholder-shown) {
   min-height: 48px;
   background: var(--violet, #693cff);
   color: var(--cream, #fffcef);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .product-form__buttons .product-form__submit span {
@@ -2266,7 +2229,7 @@ textarea.field__input:not(:placeholder-shown) {
   color: var(--cream);
   font-family: inherit;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.2;
   text-align: center;
@@ -2395,25 +2358,141 @@ textarea.field__input:not(:placeholder-shown) {
   box-shadow: none;
 }
 
-/* The photo is cropped to a square on the flavor color, same as the lineup cards. */
+/* Flavor color frames the large photo only. The cubes sit on the page, below it. */
+.flos-product-media .slider-mobile-gutter:not(.thumbnail-slider) {
+  background: var(--flavor-color, #fffcef);
+  border-radius: 24px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* Large photo is a portrait rectangle. Cubes stay square. */
 .flos-product-media .product-media-container,
 .flos-product-media .product-media-container.constrain-height,
 .flos-product-media .product-media-container.constrain-height.media-fit-contain {
-  --aspect-ratio: 1;
+  --aspect-ratio: 0.75;
   width: 100%;
   max-width: 100%;
 }
 
 .flos-product-media .product-media-container .media,
-.flos-product-media .product-media-container.constrain-height .media {
-  padding-top: 100%;
+.flos-product-media .product-media-container.constrain-height .media,
+.flos-product-media .product-media-container.media-fit-cover .media {
+  height: auto;
+  padding-top: 133.333%;
 }
 
-.flos-product-media .media > img,
-.flos-product-media img {
+.flos-product-media .product-media-container.media-fit-cover .media > img {
   object-fit: cover;
   object-position: center;
+}
+
+.flos-product-media .product-media-container.media-fit-contain .media > img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.flos-product-media .media > img {
   border-radius: 16px;
+}
+
+.flos-product-media .thumbnail img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* One large photo, then the rest as small cubes in a row underneath. */
+.product--thumbnail_slider .flos-product-media .thumbnail-slider,
+.product--thumbnail .flos-product-media .thumbnail-slider {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.product--thumbnail_slider .flos-product-media .thumbnail-slider .thumbnail-list,
+.product--thumbnail .flos-product-media .thumbnail-slider .thumbnail-list {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  overflow-x: auto;
+}
+
+.product--thumbnail_slider .flos-product-media .thumbnail-list.slider--tablet-up .thumbnail-list__item.slider__slide,
+.product--thumbnail_slider .flos-product-media .thumbnail-list .thumbnail-list__item.slider__slide,
+.product--thumbnail .flos-product-media .thumbnail-list .thumbnail-list__item.slider__slide {
+  width: 64px;
+  min-width: 64px;
+  max-width: 64px;
+  flex: 0 0 64px;
+}
+
+.flos-product-media .thumbnail {
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.flos-product-media .thumbnail img {
+  border-radius: 8px;
+}
+
+.flos-product-media .thumbnail[aria-current] {
+  box-shadow: 0 0 0 2px #fffcef, 0 0 0 4px #4520a8;
+}
+
+/* Click-to-zoom stays a preview, not a full-screen photo. */
+.product-media-modal[open] {
+  background-color: rgba(32, 16, 79, 0.72);
+}
+
+.product-media-modal .product-media-modal__dialog {
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 56px 16px 24px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.product-media-modal .product-media-modal__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: min(440px, calc(100vw - 48px));
+  max-height: min(68vh, 560px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.product-media-modal .product-media-modal__content > *:not(.active) {
+  display: none;
+}
+
+.product-media-modal .product-media-modal__content > img.active {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(440px, calc(100vw - 48px));
+  max-height: min(68vh, 560px);
+  margin: 0;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.product-media-modal__toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
 }
 
 .flos-cart-thumb {
@@ -2442,7 +2521,7 @@ textarea.field__input:not(:placeholder-shown) {
 
 .product__flavor-note {
   margin: 8px 0 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body-family);
   font-size: 16px;
   font-weight: 700;
   color: #4520a8;
@@ -2470,7 +2549,7 @@ textarea.field__input:not(:placeholder-shown) {
   padding: 12px 0;
   color: var(--purple);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.3;
   list-style: none;
   cursor: pointer;
@@ -2516,23 +2595,27 @@ textarea.field__input:not(:placeholder-shown) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flos .morning-marquee__track {
+  .flos .morning-marquee__track,
+  .flos-footer .footer-yumm-marquee__track {
     width: 100%;
     animation: none;
     justify-content: center;
   }
 
-  .flos .morning-marquee__group {
+  .flos .morning-marquee__group,
+  .flos-footer .footer-yumm-marquee__group {
     display: none;
   }
 
-  .flos .morning-marquee__group:first-child {
+  .flos .morning-marquee__group:first-child,
+  .flos-footer .footer-yumm-marquee__group:first-child {
     display: flex;
     justify-content: center;
     width: 100%;
   }
 
-  .flos .morning-marquee__phrase:not(:first-child) {
+  .flos .morning-marquee__phrase:not(:first-child),
+  .flos-footer .footer-yumm-marquee__word:not(:first-child) {
     display: none;
   }
 
@@ -2550,5 +2633,240 @@ textarea.field__input:not(:placeholder-shown) {
   .flos-nav-cta:hover,
   .flos-footer .pill-button:hover {
     transform: none;
+  }
+}
+
+/* Hidden while the invite is parked. A rendered .tasters card shows it again. */
+.shopify-section.flos-tasters:not(:has(.tasters)) {
+  display: none;
+}
+
+/* Public taster invite. Same lilac card, ink type, and purple button as Get the Goods. */
+.flos .tasters {
+  padding: 0 0 48px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.flos .tasters-card {
+  padding: 32px 20px;
+  border-radius: 32px;
+  background: var(--lilac);
+  color: var(--ink);
+}
+
+.flos .tasters-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.flos .tasters-seal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--cream);
+  transform: rotate(-8deg);
+  box-shadow: 0 10px 0 rgba(32, 16, 79, 0.18);
+}
+
+.flos .tasters-seal b {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.flos .tasters-seal span {
+  max-width: 72px;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.flos .tasters .eyebrow {
+  margin-bottom: 12px;
+  color: var(--violet);
+}
+
+.flos .tasters h2 {
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.flos .tasters h2 em {
+  color: var(--ink);
+}
+
+.flos .tasters-lead {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.flos .tasters-perks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flos .tasters-perk {
+  margin: 0;
+  padding: 16px;
+  border-radius: 20px;
+  background: #fffcef;
+  color: var(--ink);
+}
+
+.flos .tasters-perk__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #efe6ff;
+  color: var(--purple);
+}
+
+.flos .tasters-perk--badge .tasters-perk__icon {
+  background: var(--purple);
+  color: var(--cream);
+  transform: rotate(-8deg);
+}
+
+.flos .tasters-perk h3 {
+  margin: 0 0 6px;
+  color: var(--purple);
+  font-size: 18px;
+}
+
+.flos .tasters-perk p {
+  margin: 0;
+  color: #3d3850;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.flos .tasters-form {
+  margin: 0;
+}
+
+.flos .tasters-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flos .tasters-form input[type="email"] {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #fffcef;
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.flos .tasters-form input[type="email"]::placeholder {
+  color: #8a8478;
+}
+
+.flos .tasters-form button {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.flos .tasters-form button:hover {
+  background: var(--violet);
+}
+
+.flos .tasters-form__note,
+.flos .tasters-form__message {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.flos .tasters-form__message--success {
+  color: var(--purple);
+}
+
+@media (min-width: 641px) {
+  .flos .tasters-form__row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .flos .tasters-form input[type="email"] {
+    flex: 1 1 auto;
+  }
+
+  .flos .tasters-form button {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 771px) {
+  .flos .tasters {
+    padding: 0 0 80px;
+  }
+
+  .flos .tasters-card {
+    padding: 64px;
+  }
+
+  .flos .tasters-intro {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .flos .tasters-seal {
+    flex: 0 0 128px;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+  }
+
+  .flos .tasters-seal b {
+    font-size: 28px;
+  }
+
+  .flos .tasters-perks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 }

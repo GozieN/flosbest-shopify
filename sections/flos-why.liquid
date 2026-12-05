@@ -3,23 +3,24 @@
   assign why_label = 'flos.why.accessibility' | t
   assign why_heading = 'flos.why.heading' | t
   assign why_emphasis = 'flos.why.emphasis' | t
+  # Translations are already escaped. Only the setting fallback is escaped, so & stays an ampersand.
   if why_label == 'flos.why.accessibility'
-    assign why_label = section.settings.accessibility_label
+    assign why_label = section.settings.accessibility_label | escape
   endif
   if why_heading == 'flos.why.heading'
-    assign why_heading = section.settings.heading
+    assign why_heading = section.settings.heading | escape
   endif
   if why_emphasis == 'flos.why.emphasis'
-    assign why_emphasis = section.settings.heading_emphasis
+    assign why_emphasis = section.settings.heading_emphasis | escape
   endif
 -%}
-<section class="why" id="why" aria-label="{{ why_label | escape }}">
+<section class="why" id="why" aria-label="{{ why_label }}">
   <div class="wrap">
     <h2>
-      {{ why_heading | escape }}
+      {{ why_heading }}
       {%- if why_emphasis != blank -%}
         <br>
-        <em>{{ why_emphasis | escape }}</em>
+        <em>{{ why_emphasis }}</em>
       {%- endif -%}
     </h2>
     <ul class="why-list">
@@ -32,16 +33,16 @@
             assign reason_title = title_key | t
             assign reason_text = text_key | t
             if reason_title == title_key
-              assign reason_title = block.settings.title
+              assign reason_title = block.settings.title | escape
             endif
             if reason_text == text_key
-              assign reason_text = block.settings.text
+              assign reason_text = block.settings.text | escape
             endif
           -%}
           <span class="why-icon" aria-hidden="true">{% render 'flos-icon', name: block.settings.icon, size: 32 %}</span>
           <span>
-            <strong>{{ reason_title | escape }}</strong>
-            {{ reason_text | escape }}
+            <strong>{{ reason_title }}</strong>
+            {{ reason_text }}
           </span>
         </li>
       {%- endfor -%}

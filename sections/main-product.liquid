@@ -150,8 +150,10 @@
                   {% comment %}
                     Theme-editor text is the default under the price.
                     A filled product metafield replaces that line for one product only:
-                    custom.mix_weight, custom.pancake_count, custom.superfoods,
-                    custom.protein, custom.ingredients.
+                    custom.mix_weight, custom.pancake_count, custom.superfoods_list,
+                    custom.superfoods, custom.protein, custom.ingredients.
+                    The list wins over the comma-separated line so each selected
+                    superfood stays its own tag.
                   {% endcomment %}
                   {%- liquid
                     assign mix_weight = block.settings.mix_weight | strip
@@ -159,6 +161,7 @@
                     assign mix_superfoods = block.settings.superfoods | strip
                     assign mix_protein = block.settings.protein | strip
                     assign mix_ingredients = block.settings.ingredients | strip
+                    assign superfood_list = product.metafields.custom.superfoods_list.value
                     if product.metafields.custom.mix_weight.value != blank
                       assign mix_weight = product.metafields.custom.mix_weight.value | strip
                     endif
@@ -174,6 +177,20 @@
                     if product.metafields.custom.ingredients.value != blank
                       assign mix_ingredients = product.metafields.custom.ingredients.value | strip
                     endif
+                    # A bare count such as 12 is shown as "Makes 12 Pancakes".
+                    assign pancake_count_number = mix_pancakes | plus: 0
+                    assign pancake_count_text = pancake_count_number | append: ''
+                    if mix_pancakes == pancake_count_text and pancake_count_number > 0
+                      assign makes_word = 'flos.mix.makes' | t
+                      assign pancakes_word = 'flos.mix.pancakes' | t
+                      if makes_word == 'flos.mix.makes'
+                        assign makes_word = 'Makes'
+                      endif
+                      if pancakes_word == 'flos.mix.pancakes'
+                        assign pancakes_word = 'Pancakes'
+                      endif
+                      assign mix_pancakes = makes_word | append: ' ' | append: pancake_count_text | append: ' ' | append: pancakes_word
+                    endif
                   -%}
                   <div class="product__mix" {{ block.shopify_attributes }}>
                     {%- if mix_weight != blank or mix_pancakes != blank -%}
@@ -186,13 +203,22 @@
                         {%- endif -%}
                       </p>
                     {%- endif -%}
-                    {%- if mix_superfoods != blank or mix_protein != blank -%}
+                    {%- if superfood_list != blank or mix_superfoods != blank or mix_protein != blank -%}
                       <div class="product__mix-superfoods">
-                        {%- if mix_superfoods != blank and block.settings.superfoods_label != blank -%}
-                          <span class="product__mix-superfoods-label">{{ block.settings.superfoods_label | escape }}</span>
+                        {%- if superfood_list != blank or mix_superfoods != blank -%}
+                          {%- if block.settings.superfoods_label != blank -%}
+                            <span class="product__mix-superfoods-label">{{ block.settings.superfoods_label | escape }}</span>
+                          {%- endif -%}
                         {%- endif -%}
                         <ul class="product__mix-tags">
-                          {%- if mix_superfoods != blank -%}
+                          {%- if superfood_list != blank -%}
+                            {%- for superfood_tag in superfood_list -%}
+                              {%- assign superfood_label = superfood_tag | strip -%}
+                              {%- if superfood_label != blank -%}
+                                <li class="product__mix-tag">{{ superfood_label | escape }}</li>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          {%- elsif mix_superfoods != blank -%}
                             {%- assign superfood_tags = mix_superfoods | split: ',' -%}
                             {%- for superfood_tag in superfood_tags -%}
                               {%- assign superfood_label = superfood_tag | strip -%}
@@ -878,7 +904,7 @@
       "settings": [
         {
           "type": "paragraph",
-          "content": "Default text under the price, outside the description. Superfoods are comma-separated tags. Edit it here for every product on this template. On one product, fill Mix weight, Pancake count, Superfoods, Protein, or Ingredients to replace that line."
+          "content": "Default text under the price, outside the description. Edit it here for every product on this template. On one product, Superfoods list replaces the comma-separated superfoods. Mix weight, Pancake count, Protein, or Ingredients replace that line too."
         },
         {
           "type": "text",
@@ -890,7 +916,7 @@
           "type": "text",
           "id": "pancake_count",
           "label": "Pancakes",
-          "default": "Makes 12 pancakes"
+          "default": "Makes 12 Pancakes"
         },
         {
           "type": "text",
@@ -902,7 +928,7 @@
           "type": "text",
           "id": "superfoods",
           "label": "Superfoods",
-          "info": "Separate each tag with a comma.",
+          "info": "Default tags, separated by commas. A product Superfoods list replaces this.",
           "default": "moringa, chia seeds"
         },
         {

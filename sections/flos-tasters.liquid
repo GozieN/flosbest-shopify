@@ -1,0 +1,251 @@
+{%- liquid
+  # Copy lives in the language files. A missing key falls back to the theme setting.
+  assign tasters_label = 'flos.tasters.accessibility' | t
+  assign tasters_eyebrow = 'flos.tasters.eyebrow' | t
+  assign tasters_count = 'flos.tasters.count' | t
+  assign tasters_seal = 'flos.tasters.seal' | t
+  assign tasters_heading = 'flos.tasters.heading' | t
+  assign tasters_emphasis = 'flos.tasters.emphasis' | t
+  assign tasters_text = 'flos.tasters.text' | t
+  assign tasters_button = 'flos.tasters.button' | t
+  assign tasters_email = 'flos.tasters.email' | t
+  assign tasters_success = 'flos.tasters.success' | t
+  assign tasters_note = 'flos.tasters.note' | t
+  # Translations are already escaped. Only the setting fallback is escaped, so & stays an ampersand.
+  if tasters_label == 'flos.tasters.accessibility'
+    assign tasters_label = section.settings.accessibility_label | escape
+  endif
+  if tasters_eyebrow == 'flos.tasters.eyebrow'
+    assign tasters_eyebrow = section.settings.eyebrow | escape
+  endif
+  if tasters_count == 'flos.tasters.count'
+    assign tasters_count = '150'
+  endif
+  if tasters_seal == 'flos.tasters.seal'
+    assign tasters_seal = 'seats'
+  endif
+  if tasters_heading == 'flos.tasters.heading'
+    assign tasters_heading = section.settings.heading | escape
+  endif
+  if tasters_emphasis == 'flos.tasters.emphasis'
+    assign tasters_emphasis = section.settings.heading_emphasis | escape
+  endif
+  if tasters_text == 'flos.tasters.text'
+    assign tasters_text = section.settings.text | escape
+  endif
+  if tasters_button == 'flos.tasters.button'
+    assign tasters_button = section.settings.button_label | escape
+  endif
+  if tasters_email == 'flos.tasters.email'
+    assign tasters_email = section.settings.email_label | escape
+  endif
+  if tasters_success == 'flos.tasters.success'
+    assign tasters_success = section.settings.success_message | escape
+  endif
+  if tasters_note == 'flos.tasters.note'
+    assign tasters_note = section.settings.note | escape
+  endif
+-%}
+{%- comment -%}
+  Parked. The invite stays in the theme, but the page does not show it.
+  Delete the if false below to bring it back.
+{%- endcomment -%}
+{%- if false -%}
+<section class="tasters" id="tasters" aria-label="{{ tasters_label }}">
+  <div class="wrap">
+    {%- comment -%}
+      A rounded card, like Get the Goods, so the invite reads as its own block on the cream page.
+    {%- endcomment -%}
+    <div class="tasters-card">
+  <div class="tasters-inner">
+    <div class="tasters-intro">
+      <div class="tasters-seal" aria-hidden="true">
+        <b>{{ tasters_count }}</b>
+        <span>{{ tasters_seal }}</span>
+      </div>
+      <div>
+        {%- if tasters_eyebrow != blank -%}
+          <p class="eyebrow">{{ tasters_eyebrow }}</p>
+        {%- endif -%}
+        <h2>
+          {{ tasters_heading }}
+          {%- if tasters_emphasis != blank -%}
+            <br>
+            <em>{{ tasters_emphasis }}</em>
+          {%- endif -%}
+        </h2>
+        {%- if tasters_text != blank -%}
+          <p class="tasters-lead">{{ tasters_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="tasters-perks">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign title_key = 'flos.tasters.blocks.' | append: block.id | append: '.title'
+            assign text_key = 'flos.tasters.blocks.' | append: block.id | append: '.text'
+            assign perk_title = title_key | t
+            assign perk_text = text_key | t
+            if perk_title == title_key
+              assign perk_title = block.settings.title | escape
+            endif
+            if perk_text == text_key
+              assign perk_text = block.settings.text | escape
+            endif
+          -%}
+          <li class="tasters-perk{% if block.id == 'badge' %} tasters-perk--badge{% endif %}" {{ block.shopify_attributes }}>
+            <span class="tasters-perk__icon" aria-hidden="true">
+              {% render 'flos-icon', name: block.settings.icon, size: 28 %}
+            </span>
+            <h3>{{ perk_title }}</h3>
+            <p>{{ perk_text }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- form 'customer', id: 'TasterForm', class: 'tasters-form' -%}
+      <input type="hidden" name="contact[tags]" value="public-taster">
+      <div class="tasters-form__row">
+        <label class="visually-hidden" for="TasterEmail-{{ section.id }}">{{ tasters_email }}</label>
+        <input
+          id="TasterEmail-{{ section.id }}"
+          type="email"
+          name="contact[email]"
+          value="{{ form.email }}"
+          placeholder="{{ tasters_email }}"
+          autocomplete="email"
+          autocapitalize="off"
+          autocorrect="off"
+          required
+          {% if form.errors %}
+            aria-invalid="true"
+            aria-describedby="TasterError-{{ section.id }}"
+          {% endif %}
+        >
+        <button type="submit" name="commit">{{ tasters_button }}</button>
+      </div>
+      {%- if form.errors -%}
+        <p class="tasters-form__message" id="TasterError-{{ section.id }}" role="alert">
+          {{ form.errors.translated_fields.email | capitalize }}
+          {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+      {%- if form.posted_successfully? -%}
+        <p class="tasters-form__message tasters-form__message--success" role="status" tabindex="-1" autofocus>
+          {{ tasters_success }}
+        </p>
+      {%- elsif tasters_note != blank -%}
+        <p class="tasters-form__note">{{ tasters_note }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Public tasters",
+  "tag": "div",
+  "class": "flos flos-tasters",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Become an official Best taster"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "You're early"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Become an official"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis",
+      "label": "Heading emphasis",
+      "default": "Best taster."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "The first 150 taste it before the crowd, steer what we bake next, and leave with the papers to prove it."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Count me in"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "You're official. We'll send your e-badge and secret code when your seat is ready."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "150 seats. One email. No spam."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Perk",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shape the direction"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Your notes steer the next box."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "sun",
+          "options": [
+            { "value": "sun", "label": "Sun" },
+            { "value": "lightning", "label": "Lightning" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "fork", "label": "Fork" }
+          ]
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Public tasters"
+    }
+  ]
+}
+{% endschema %}

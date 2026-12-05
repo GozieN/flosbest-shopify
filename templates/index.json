@@ -97,6 +97,36 @@
         "note": "Every flavor is enriched with fermented milk, and moringa and boosted with superfood flavors."
       }
     },
+    "flos_tasters": {
+      "type": "flos-tasters",
+      "blocks": {
+        "direction": {
+          "type": "perk",
+          "settings": {
+            "title": "Shape the direction",
+            "text": "Your notes steer the next box. This is not a survey that disappears.",
+            "icon": "sun"
+          }
+        },
+        "flavor": {
+          "type": "perk",
+          "settings": {
+            "title": "Suggest a flavor",
+            "text": "Name the pancake you wish existed. The good ones get a real shot.",
+            "icon": "lightning"
+          }
+        },
+        "badge": {
+          "type": "perk",
+          "settings": {
+            "title": "E-badge and a secret code",
+            "text": "Your official taster certificate, plus a code that unlocks future discounts.",
+            "icon": "heart"
+          }
+        }
+      },
+      "block_order": ["direction", "flavor", "badge"]
+    },
     "flos_steps": {
       "type": "flos-steps",
       "blocks": {
@@ -168,10 +198,7 @@
         "heading_emphasis": "breakkie.",
         "text": "Warm spice, fresh, classic or fruity a chia crunch, and the trusted moringa, superfood base in every box.",
         "button_label": "Shop the launch",
-        "package_kicker": "FLO'S",
-        "package_emphasis": "cinnamon chia",
-        "package_line": "sensation",
-        "package_footer": "pancakes"
+        "image_alt": "Flo's Best pancake mix pouches in Matcha, Buttermilk Chia, Cinnamon Chia, and Açaí Blueberry"
       }
     },
     "flos_testimonial": {
@@ -187,6 +214,7 @@
     "flos_hero",
     "flos_perks",
     "flos_flavors",
+    "flos_tasters",
     "flos_steps",
     "flos_why",
     "flos_shop",

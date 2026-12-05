@@ -563,6 +563,37 @@
     }
   },
   "flos": {
+    "mix": {
+      "makes": "Donne",
+      "pancakes": "Pancakes"
+    },
+    "tasters": {
+      "accessibility": "Deviens goûteur officiel Best",
+      "eyebrow": "Tu es en avance",
+      "count": "150",
+      "seal": "places",
+      "heading": "Deviens officiellement",
+      "emphasis": "goûteur Best.",
+      "text": "Les 150 premiers goûtent avant la foule, orientent la prochaine fournée, et repartent avec les papiers pour le prouver.",
+      "button": "Je suis partant",
+      "email": "E-mail",
+      "success": "C'est officiel. On t'envoie ton e-badge et ton code secret quand ta place est prête.",
+      "note": "150 places. Un e-mail. Pas de spam.",
+      "blocks": {
+        "direction": {
+          "title": "Oriente le produit",
+          "text": "Tes notes dirigent la prochaine boîte. Ce n'est pas un sondage qui disparaît."
+        },
+        "flavor": {
+          "title": "Propose un parfum",
+          "text": "Nomme le pancake que tu aimerais voir. Les bonnes idées ont une vraie chance."
+        },
+        "badge": {
+          "title": "E-badge et code secret",
+          "text": "Ton certificat officiel de goûteur, plus un code qui débloque de futures réductions."
+        }
+      }
+    },
     "why": {
       "accessibility": "Pourquoi ces pancakes sont meilleurs pour toi",
       "heading": "De meilleurs pancakes pour toi.",

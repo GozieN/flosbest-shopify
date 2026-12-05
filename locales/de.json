@@ -551,6 +551,37 @@
     }
   },
   "flos": {
+    "mix": {
+      "makes": "Ergibt",
+      "pancakes": "Pancakes"
+    },
+    "tasters": {
+      "accessibility": "Werde offizielle Best-Testerin oder offizieller Best-Tester",
+      "eyebrow": "Du bist früh dran",
+      "count": "150",
+      "seal": "Plätze",
+      "heading": "Werde offiziell",
+      "emphasis": "Best-Tester.",
+      "text": "Die ersten 150 probieren vor allen anderen, lenken, was als Nächstes gebacken wird, und bekommen die Papiere dazu.",
+      "button": "Ich bin dabei",
+      "email": "E-Mail",
+      "success": "Du bist offiziell dabei. Wir schicken dir E-Badge und Geheimcode, wenn dein Platz bereit ist.",
+      "note": "150 Plätze. Eine E-Mail. Kein Spam.",
+      "blocks": {
+        "direction": {
+          "title": "Die Richtung mitbestimmen",
+          "text": "Deine Notizen lenken die nächste Box. Das ist keine Umfrage, die verschwindet."
+        },
+        "flavor": {
+          "title": "Eine Sorte vorschlagen",
+          "text": "Nenn den Pancake, den du dir wünschst. Die guten Ideen bekommen eine echte Chance."
+        },
+        "badge": {
+          "title": "E-Badge und Geheimcode",
+          "text": "Dein offizielles Tester-Zertifikat und ein Code, der spätere Rabatte freischaltet."
+        }
+      }
+    },
     "why": {
       "accessibility": "Warum diese Pancakes besser für dich sind",
       "heading": "Bessere Pancakes für dich.",

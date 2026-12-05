@@ -13,61 +13,62 @@
   assign faq_more_label = 'flos.faq.more_label' | t
   assign faq_more_text = 'flos.faq.more_text' | t
   assign faq_more_link = 'flos.faq.more_link' | t
+  # Translations are already escaped. Only the setting fallback is escaped, so & stays an ampersand.
   if faq_heading == 'flos.faq.heading'
-    assign faq_heading = section.settings.heading
+    assign faq_heading = section.settings.heading | escape
   endif
   if faq_instructions_title == 'flos.faq.instructions_title'
-    assign faq_instructions_title = section.settings.instructions_title
+    assign faq_instructions_title = section.settings.instructions_title | escape
   endif
   if faq_instructions_text == 'flos.faq.instructions_text'
-    assign faq_instructions_text = section.settings.instructions_text
+    assign faq_instructions_text = section.settings.instructions_text | escape
   endif
   if faq_color_title == 'flos.faq.color_title'
-    assign faq_color_title = section.settings.color_title
+    assign faq_color_title = section.settings.color_title | escape
   endif
   if faq_color_text == 'flos.faq.color_text'
-    assign faq_color_text = section.settings.color_text
+    assign faq_color_text = section.settings.color_text | escape
   endif
   if faq_storage_title == 'flos.faq.storage_title'
-    assign faq_storage_title = section.settings.storage_title
+    assign faq_storage_title = section.settings.storage_title | escape
   endif
   if faq_storage_text == 'flos.faq.storage_text'
-    assign faq_storage_text = section.settings.storage_text
+    assign faq_storage_text = section.settings.storage_text | escape
   endif
   if faq_shipping_title == 'flos.faq.shipping_title'
-    assign faq_shipping_title = section.settings.shipping_title
+    assign faq_shipping_title = section.settings.shipping_title | escape
   endif
   if faq_shipping_text == 'flos.faq.shipping_text'
-    assign faq_shipping_text = section.settings.shipping_text
+    assign faq_shipping_text = section.settings.shipping_text | escape
   endif
   if faq_shipping_link == 'flos.faq.shipping_link'
-    assign faq_shipping_link = section.settings.shipping_link_label
+    assign faq_shipping_link = section.settings.shipping_link_label | escape
   endif
   if faq_more_label == 'flos.faq.more_label'
-    assign faq_more_label = section.settings.more_label
+    assign faq_more_label = section.settings.more_label | escape
   endif
   if faq_more_text == 'flos.faq.more_text'
-    assign faq_more_text = section.settings.more_text
+    assign faq_more_text = section.settings.more_text | escape
   endif
   if faq_more_link == 'flos.faq.more_link'
-    assign faq_more_link = section.settings.more_link_label
+    assign faq_more_link = section.settings.more_link_label | escape
   endif
 -%}
-<section class="faq" id="faq" aria-label="{{ faq_heading | escape }}">
+<section class="faq" id="faq" aria-label="{{ faq_heading }}">
   <div class="wrap">
-    <h2>{{ faq_heading | escape }}</h2>
+    <h2>{{ faq_heading }}</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>{{ faq_instructions_title | escape }}</summary>
+        <summary>{{ faq_instructions_title }}</summary>
         <div class="faq-answer">
-          <p>{{ faq_instructions_text | escape }}</p>
+          <p>{{ faq_instructions_text }}</p>
         </div>
       </details>
       {%- if faq_color_title != blank and faq_color_text != blank -%}
         <details class="faq-item">
-          <summary>{{ faq_color_title | escape }}</summary>
+          <summary>{{ faq_color_title }}</summary>
           <div class="faq-answer">
-            <p>{{ faq_color_text | escape }}</p>
+            <p>{{ faq_color_text }}</p>
           </div>
         </details>
       {%- endif -%}
@@ -77,7 +78,7 @@
           for option in product.options_with_values
             assign option_key = option.name | downcase
             if option_key contains 'storage'
-              assign storage_answer = option.selected_value
+              assign storage_answer = option.selected_value | escape
               break
             endif
           endfor
@@ -85,32 +86,32 @@
       -%}
       {%- if faq_storage_title != blank and storage_answer != blank -%}
         <details class="faq-item">
-          <summary>{{ faq_storage_title | escape }}</summary>
+          <summary>{{ faq_storage_title }}</summary>
           <div class="faq-answer">
-            <p>{{ storage_answer | escape }}</p>
+            <p>{{ storage_answer }}</p>
           </div>
         </details>
       {%- endif -%}
       <details class="faq-item">
-        <summary>{{ faq_shipping_title | escape }}</summary>
+        <summary>{{ faq_shipping_title }}</summary>
         <div class="faq-answer">
           <p>
-            {{ faq_shipping_text | escape }}
+            {{ faq_shipping_text }}
             {%- if shop.shipping_policy != blank -%}
-              <a href="{{ shop.shipping_policy.url }}">{{ faq_shipping_link | escape }}</a>.
+              <a href="{{ shop.shipping_policy.url }}">{{ faq_shipping_link }}</a>.
             {%- else -%}
-              {{ faq_shipping_link | escape }}.
+              {{ faq_shipping_link }}.
             {%- endif -%}
           </p>
         </div>
       </details>
       {%- if faq_more_label != blank -%}
         <details class="faq-item">
-          <summary>{{ faq_more_label | escape }}</summary>
+          <summary>{{ faq_more_label }}</summary>
           <div class="faq-answer">
             <p>
-              {{ faq_more_text | escape }}
-              <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{{ faq_more_link | escape }}</a>.
+              {{ faq_more_text }}
+              <a href="{{ pages['contact'].url | default: '/pages/contact' }}">{{ faq_more_link }}</a>.
             </p>
           </div>
         </details>

@@ -1,37 +1,37 @@
 {%- liquid
-  # Headings and the marquee live in the language files so each language can replace them.
+  # Translations are already escaped. Only the setting fallback is escaped, so & stays an ampersand.
   assign steps_eyebrow = 'flos.steps.eyebrow' | t
   assign steps_heading = 'flos.steps.heading' | t
   assign steps_emphasis = 'flos.steps.emphasis' | t
   assign marquee_lead = 'flos.steps.marquee_lead' | t
   assign marquee_emphasis = 'flos.steps.marquee_emphasis' | t
   if steps_eyebrow == 'flos.steps.eyebrow'
-    assign steps_eyebrow = section.settings.eyebrow
+    assign steps_eyebrow = section.settings.eyebrow | escape
   endif
   if steps_heading == 'flos.steps.heading'
-    assign steps_heading = section.settings.heading
+    assign steps_heading = section.settings.heading | escape
   endif
   if steps_emphasis == 'flos.steps.emphasis'
-    assign steps_emphasis = section.settings.heading_emphasis
+    assign steps_emphasis = section.settings.heading_emphasis | escape
   endif
   if marquee_lead == 'flos.steps.marquee_lead'
-    assign marquee_lead = section.settings.marquee_lead
+    assign marquee_lead = section.settings.marquee_lead | escape
   endif
   if marquee_emphasis == 'flos.steps.marquee_emphasis'
-    assign marquee_emphasis = section.settings.marquee_emphasis
+    assign marquee_emphasis = section.settings.marquee_emphasis | escape
   endif
 -%}
 <section class="steps" id="story">
   <div class="wrap steps-inner">
     <div>
       {%- if steps_eyebrow != blank -%}
-        <p class="eyebrow">{{ steps_eyebrow | escape }}</p>
+        <p class="eyebrow">{{ steps_eyebrow }}</p>
       {%- endif -%}
       <h2>
-        {{ steps_heading | escape }}
+        {{ steps_heading }}
         {%- if steps_emphasis != blank -%}
           <br>
-          <em>{{ steps_emphasis | escape }}</em>
+          <em>{{ steps_emphasis }}</em>
         {%- endif -%}
       </h2>
     </div>
@@ -45,17 +45,17 @@
             assign step_title = title_key | t
             assign step_text = text_key | t
             if step_title == title_key
-              assign step_title = block.settings.title
+              assign step_title = block.settings.title | escape
             endif
             if step_text == text_key
-              assign step_text = block.settings.text
+              assign step_text = block.settings.text | escape
             endif
           -%}
           <b>{{ block.settings.number | escape }}</b>
           <span class="step-icon" aria-hidden="true">{% render 'flos-icon', name: block.settings.icon, size: 32 %}</span>
           <div>
-            <h3>{{ step_title | escape }}</h3>
-            <p>{{ step_text | escape }}</p>
+            <h3>{{ step_title }}</h3>
+            <p>{{ step_text }}</p>
           </div>
         </div>
       {%- endfor -%}
@@ -72,17 +72,17 @@
   </div>
   {%- if marquee_lead != blank or marquee_emphasis != blank -%}
     {%- comment -%}
-      The old hero line rides a loop. Two identical groups make the scroll seamless.
+      The morning line closes the steps. Two identical groups make the scroll seamless.
     {%- endcomment -%}
     <div class="morning-marquee">
-      <p class="visually-hidden">{{ marquee_lead | escape }} {{ marquee_emphasis | escape }}</p>
+      <p class="visually-hidden">{{ marquee_lead }} {{ marquee_emphasis }}</p>
       <div class="morning-marquee__track" aria-hidden="true">
         {%- for copy in (1..2) -%}
           <div class="morning-marquee__group">
             {%- for item in (1..8) -%}
               <span class="morning-marquee__phrase">
-                {{- marquee_lead | escape -}}
-                <em>{{- marquee_emphasis | escape -}}</em>
+                {{- marquee_lead -}}
+                <em>{{- marquee_emphasis -}}</em>
                 <span class="morning-marquee__star" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                 </span>

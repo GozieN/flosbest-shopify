@@ -29,14 +29,16 @@
         </a>
       {%- endif -%}
     </div>
-    <div class="box-art" aria-hidden="true">
-      <div class="package">
-        {{ section.settings.package_kicker | escape }}<br>
-        <strong>{{ section.settings.package_emphasis | escape }}</strong><br>
-        {{ section.settings.package_line | escape }}<br>
-        {{ section.settings.package_footer | escape }}
-      </div>
-      <div class="stack-art"><i></i><i></i><i></i><i></i></div>
+    <div class="box-art">
+      {% render 'flos-image',
+        image: section.settings.image,
+        asset: 'flos-bundle.webp',
+        alt: section.settings.image_alt,
+        class: 'shop-pouches',
+        width: 1200,
+        intrinsic_width: 1024,
+        height: 727
+      %}
     </div>
   </div>
 </section>
@@ -89,28 +91,15 @@
       "info": "Used when the button link is empty."
     },
     {
-      "type": "text",
-      "id": "package_kicker",
-      "label": "Package line 1",
-      "default": "FLO'S"
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product image"
     },
     {
       "type": "text",
-      "id": "package_emphasis",
-      "label": "Package emphasis",
-      "default": "cinnamon chia"
-    },
-    {
-      "type": "text",
-      "id": "package_line",
-      "label": "Package line 3",
-      "default": "sensation"
-    },
-    {
-      "type": "text",
-      "id": "package_footer",
-      "label": "Package line 4",
-      "default": "pancakes"
+      "id": "image_alt",
+      "label": "Product image description",
+      "default": "Flo's Best pancake mix pouches in Matcha, Buttermilk Chia, Cinnamon Chia, and Açaí Blueberry"
     }
   ],
   "presets": [
