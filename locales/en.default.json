@@ -536,7 +536,8 @@
   "flos": {
     "mix": {
       "makes": "Makes",
-      "pancakes": "Pancakes"
+      "pancakes": "Pancakes",
+      "superfoods_label": "Superfoods & nutritional highlights"
     },
     "tasters": {
       "accessibility": "Become an official Best taster",
@@ -604,6 +605,11 @@
       "more_label": "More questions",
       "more_text": "Don't hesitate to reach out for any other questions. Find us on the",
       "more_link": "contact page"
+    },
+    "others": {
+      "accessibility": "Other flavors",
+      "heading": "Try another",
+      "emphasis": "flavor."
     }
   }
 }

@@ -1,0 +1,124 @@
+{% comment %}
+  Other products at the end of a product page.
+  The product being viewed is skipped. The four lineup flavors keep the
+  homepage names. Any later catalog product is added after them.
+{% endcomment %}
+{%- liquid
+  # Headings live in the language files so Deutsch and French can replace the English.
+  assign others_label = 'flos.others.accessibility' | t
+  assign others_heading = 'flos.others.heading' | t
+  assign others_emphasis = 'flos.others.emphasis' | t
+  # A missing key comes back as the key, or as "Translation missing: …key".
+  # Translations are already escaped. Only the setting fallback is escaped.
+  if others_label == 'flos.others.accessibility' or others_label contains 'flos.others.accessibility'
+    assign others_label = section.settings.accessibility_label | escape
+  endif
+  if others_heading == 'flos.others.heading' or others_heading contains 'flos.others.heading'
+    assign others_heading = section.settings.heading | escape
+  endif
+  if others_emphasis == 'flos.others.emphasis' or others_emphasis contains 'flos.others.emphasis'
+    assign others_emphasis = section.settings.heading_emphasis | escape
+  endif
+-%}
+{%- if product != blank -%}
+  {%- capture other_cards -%}
+    {%- liquid
+      # Homepage order, then anything else in the catalog that is not this product.
+      assign lineup = 'cinnamon-chia-pancakes,buttermilk-chia-pancakes,matcha-pancakes,blueberry-acai-pancakes' | split: ','
+      assign shown_handles = '|'
+    -%}
+    {%- for handle in lineup -%}
+      {%- assign lineup_product = all_products[handle] -%}
+      {%- if lineup_product.id != blank -%}
+        {%- assign shown_handles = shown_handles | append: handle | append: '|' -%}
+        {%- if lineup_product.id != product.id -%}
+          {%- liquid
+            assign card_title = lineup_product.title
+            case lineup_product.handle
+              when 'cinnamon-chia-pancakes'
+                assign card_title = 'Cinnamon Chia Sensation'
+              when 'buttermilk-chia-pancakes'
+                assign card_title = 'Buttermilk Bites'
+              when 'matcha-pancakes'
+                assign card_title = 'Matcha Mornings'
+              when 'blueberry-acai-pancakes'
+                assign card_title = 'Blueberry Acai Bliss'
+            endcase
+          -%}
+          <div>
+            {% render 'flos-flavor-card',
+              product: lineup_product,
+              title: card_title,
+              show_price: true
+            %}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for other_product in collections.all.products -%}
+      {%- liquid
+        assign handle_token = '|' | append: other_product.handle | append: '|'
+      -%}
+      {%- unless other_product.id == product.id or shown_handles contains handle_token -%}
+        <div>
+          {% render 'flos-flavor-card',
+            product: other_product,
+            show_price: true
+          %}
+        </div>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if other_cards != blank -%}
+    <section class="other-flavors" aria-label="{{ others_label }}">
+      <div class="wrap">
+        <h2>
+          {{ others_heading }}
+          {%- if others_emphasis != blank -%}
+            <br>
+            <em>{{ others_emphasis }}</em>
+          {%- endif -%}
+        </h2>
+        <div class="flavor-grid">
+          {{ other_cards }}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Other flavors",
+  "tag": "div",
+  "class": "flos flos-other-flavors",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "Other flavors"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Try another"
+    },
+    {
+      "type": "text",
+      "id": "heading_emphasis",
+      "label": "Heading emphasis",
+      "default": "flavor."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Other flavors"
+    }
+  ]
+}
+{% endschema %}

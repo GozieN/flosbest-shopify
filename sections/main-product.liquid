@@ -206,8 +206,15 @@
                     {%- if superfood_list != blank or mix_superfoods != blank or mix_protein != blank -%}
                       <div class="product__mix-superfoods">
                         {%- if superfood_list != blank or mix_superfoods != blank -%}
-                          {%- if block.settings.superfoods_label != blank -%}
-                            <span class="product__mix-superfoods-label">{{ block.settings.superfoods_label | escape }}</span>
+                          {%- liquid
+                            # Language files own this line. The theme setting is only the fallback.
+                            assign superfoods_label = 'flos.mix.superfoods_label' | t
+                            if superfoods_label == 'flos.mix.superfoods_label' or superfoods_label contains 'flos.mix.superfoods_label'
+                              assign superfoods_label = block.settings.superfoods_label | escape
+                            endif
+                          -%}
+                          {%- if superfoods_label != blank -%}
+                            <span class="product__mix-superfoods-label">{{ superfoods_label }}</span>
                           {%- endif -%}
                         {%- endif -%}
                         <ul class="product__mix-tags">
@@ -922,7 +929,7 @@
           "type": "text",
           "id": "superfoods_label",
           "label": "Superfoods label",
-          "default": "Superfoods included:"
+          "default": "Superfoods and nutritional highlights"
         },
         {
           "type": "text",

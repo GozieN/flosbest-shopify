@@ -2140,7 +2140,9 @@ textarea.field__input:not(:placeholder-shown) {
   margin: 10px 0 0;
 }
 
+/* The phrase names the whole row, so it sits above the chips instead of beside them. */
 .product__mix-superfoods-label {
+  flex: 1 1 100%;
   padding-top: 4px;
   color: #5c564c;
   font-size: 14px;
@@ -2936,5 +2938,49 @@ textarea.field__input:not(:placeholder-shown) {
   .flos .tasters-perks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+  }
+}
+
+/* The rest of the lineup, under a product. The current product is not in this grid. */
+.flos .other-flavors {
+  padding: 48px 0 64px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.flos .other-flavors h2 {
+  max-width: 10em;
+  margin-bottom: 24px;
+}
+
+.flos .other-flavors .flavor-grid {
+  grid-template-columns: 1fr;
+  justify-content: stretch;
+  width: 100%;
+  max-width: none;
+  gap: 12px;
+}
+
+@media (min-width: 641px) {
+  .flos .other-flavors .flavor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 771px) {
+  .flos .other-flavors {
+    padding: 72px 0 104px;
+  }
+
+  .flos .other-flavors h2 {
+    margin-bottom: 32px;
+  }
+}
+
+/* One row once the page is wide enough for every remaining flavor. */
+@media (min-width: 1025px) {
+  .flos .other-flavors .flavor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 }

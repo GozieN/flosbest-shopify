@@ -565,7 +565,8 @@
   "flos": {
     "mix": {
       "makes": "Donne",
-      "pancakes": "Pancakes"
+      "pancakes": "Pancakes",
+      "superfoods_label": "Superaliments et points nutritionnels"
     },
     "tasters": {
       "accessibility": "Deviens goûteur officiel Best",
@@ -633,6 +634,11 @@
       "more_label": "D'autres questions",
       "more_text": "N'hésite pas à nous écrire pour toute autre question. Tu nous trouves sur la",
       "more_link": "page contact"
+    },
+    "others": {
+      "accessibility": "Les autres parfums",
+      "heading": "Essaie un autre",
+      "emphasis": "parfum."
     }
   }
 }
