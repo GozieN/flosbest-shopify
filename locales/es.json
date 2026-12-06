@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "password_page": {
@@ -542,6 +551,93 @@
       "send_on_label": "Enviar el (opcional)",
       "expanded": "Formulario del destinatario de la tarjeta de regalo expandido",
       "collapsed": "Formulario del destinatario de tarjeta de regalo contraído"
+    }
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "Abrir pago de prueba"
+        }
+      }
+    }
+  },
+  "flos": {
+    "mix": {
+      "makes": "Hace",
+      "pancakes": "Panqueques",
+      "superfoods_label": "Superalimentos y aspectos nutricionales destacados"
+    },
+    "tasters": {
+      "accessibility": "Conviértete en un catador oficial de Best",
+      "eyebrow": "Llegaste temprano",
+      "seal": "asientos",
+      "heading": "Conviértete en un oficial",
+      "emphasis": "Mejor catador.",
+      "text": "Los primeros 150 lo prueban antes que nadie, deciden qué horneamos después y se van con la prensa para demostrarlo.",
+      "button": "Cuenta conmigo",
+      "email": "Correo electrónico",
+      "success": "Ya eres oficial. Te enviaremos tu credencial electrónica y tu código secreto cuando tu asiento esté listo.",
+      "note": "150 asientos. Un correo electrónico. Sin spam.",
+      "blocks": {
+        "direction": {
+          "title": "Define el rumbo",
+          "text": "Tus notas orientan la siguiente caja. Esta no es una encuesta que desaparece."
+        },
+        "flavor": {
+          "title": "Sugiere un sabor",
+          "text": "Ponle nombre a la tortita que desearías que existiera. Las buenas tienen una oportunidad real."
+        },
+        "badge": {
+          "title": "Insignia digital y un código secreto",
+          "text": "Tu certificado oficial de catador, además de un código que desbloquea futuros descuentos."
+        }
+      }
+    },
+    "why": {
+      "accessibility": "Por qué estos panqueques son mejores para ti",
+      "heading": "Tortitas más saludables para ti.",
+      "emphasis": "¿Por qué?",
+      "simple_title": "Ingredientes sencillos",
+      "simple_text": "Nada extraño que no puedas pronunciar.",
+      "protein_title": "9 g de proteína",
+      "protein_text": "En cada pila.",
+      "superfood_title": "Enfocado en superalimentos",
+      "superfood_text": "Únete a la aventura de probar nuevos superalimentos, de una forma divertida."
+    },
+    "steps": {
+      "eyebrow": "La mejor forma de Flo",
+      "heading": "Tres sencillos pasos",
+      "emphasis": "a tu mejor plato.",
+      "marquee_lead": "Buenos días",
+      "marquee_emphasis": "comienza aquí.",
+      "mix_title": "Varía un poco",
+      "mix_text": "Agua, huevos y nuestra mezcla mágica. Esa es toda la lista.",
+      "cook_title": "Descanso y cocina",
+      "cook_text": "Deja que la masa se enfríe. Luego, dótala de un dorado y mantecoso chisporroteo.",
+      "stack_title": "Apila y disfruta",
+      "stack_text": "Llena hasta arriba, sirve generosamente y haz tuyo el mañana.",
+      "time": "¡Tu mejor bocado en menos de 10 minutos!"
+    },
+    "faq": {
+      "heading": "Es bueno saberlo",
+      "instructions_title": "¿Cómo los hago?",
+      "instructions_text": "Añade los huevos, el agua y la mantequilla a la mezcla. Deja reposar la masa y luego cocina hasta que los panqueques estén dorados. Apílalos y disfrútalos.",
+      "color_title": "¿Por qué mis panqueques están verdes?",
+      "color_text": "El color depende del sabor. El buttermilk clásico contiene moringa, una hoja verde, por lo que esos panqueques pueden quedar un poco verdes. El matcha también es naturalmente verde. La moringa también está en los demás sabores, pero un sabor más intenso cubre el verde. El arándano, por ejemplo, queda más azul que verde, aunque esa mezcla también lleva moringa.",
+      "storage_title": "Requisitos de almacenamiento",
+      "storage_text": "Estable a temperatura ambiente",
+      "shipping_title": "¿Cómo funciona el envío?",
+      "shipping_text": "El envío se calcula al finalizar la compra. Los detalles están en nuestra",
+      "shipping_link": "política de envío",
+      "more_label": "Más preguntas",
+      "more_text": "No dude en contactarnos si tiene alguna otra pregunta. Encuéntrenos en el",
+      "more_link": "página de contacto"
+    },
+    "others": {
+      "accessibility": "Otros sabores",
+      "heading": "Probar otro",
+      "emphasis": "sabor."
     }
   }
 }
